@@ -305,18 +305,36 @@
          necesites… espacio empresarial o particular", "Pieza especial proyecto para hotel", #proyectosinmobiliarios).
     ══════════════════════════════════════════════════════ -->
     <section class="section proyectos" id="proyectos" aria-labelledby="proyectos-title">
+      <!-- Palabra gigante de fondo (decorativa) -->
+      <span class="proyectos__fondo" aria-hidden="true">a la medida</span>
       <div class="container proyectos__grid">
-        <div class="media proyectos__media reveal" data-foto="Collage · piezas de arte textil de Genia">
-          <img src="assets/img/hero/proyectos.jpg" alt="Collage de piezas de arte textil de Genia: tapices, cuadros y piezas a la medida en distintos espacios" width="1300" height="1300" loading="lazy">
-        </div>
-        <div>
+        <!-- El collage se presenta como un plano: líneas de cota (ancho y alto «a tu medida») que se dibujan al llegar,
+             lupa para ver de cerca cada pieza (js/main.js · 11) y una ficha negra encimada con los tipos de espacio. -->
+        <figure class="proyectos__fig reveal">
+          <span class="cota cota--h" aria-hidden="true"><i></i><b>Ancho · a tu medida</b><i></i></span>
+          <span class="cota cota--v" aria-hidden="true"><i></i><b>Alto · a tu medida</b><i></i></span>
+          <div class="media media--lupa proyectos__media" data-lupa data-foto="Collage · piezas de arte textil de Genia">
+            <img src="assets/img/hero/proyectos.jpg" alt="Collage de piezas de arte textil de Genia: tapices, cuadros y piezas a la medida en distintos espacios" width="1300" height="1300" loading="lazy">
+            <span class="media__lupa" aria-hidden="true"><svg class="icon"><use href="#i-lupa"/></svg></span>
+          </div>
+          <figcaption class="proyectos__ficha">
+            <small>Creamos piezas para</small>
+            <ul class="proyectos__espacios reveal" style="--d:.5s">
+              <li>Casas</li><li>Hoteles</li><li>Oficinas</li><li>Restaurantes</li><li>Desarrollos</li>
+            </ul>
+          </figcaption>
+        </figure>
+        <div class="proyectos__txt">
           <p class="eyebrow reveal">A la medida · Hogares y proyectos</p>
           <h2 class="title reveal" id="proyectos-title" style="--d:.08s">Arte textil hecho <em>para tu espacio.</em></h2>
           <p class="lead reveal" style="--d:.16s">¿No encuentras la medida o el color exacto? Diseñamos la pieza para tu espacio, sea tu casa, un hotel, una oficina o un desarrollo inmobiliario.</p>
           <ol class="proyectos__lista">
-            <li class="reveal" style="--d:.2s"><b>A tu medida</b><span>Adaptamos la pieza a tu muro: del acento pequeño al tapiz de gran formato.</span></li>
-            <li class="reveal" style="--d:.26s"><b>En tus colores y con tu diseño</b><span>Definimos contigo la paleta y el diseño para que la pieza dialogue con tu espacio.</span></li>
-            <li class="reveal" style="--d:.32s"><b>Proyectos especiales</b><span>Piezas únicas para hoteles, restaurantes y desarrollos, como el tapiz enmarcado con esferas que creamos para un hotel o las columnas de yute de un espacio comercial.</span></li>
+            <li class="reveal" style="--d:.2s"><b>A tu medida</b><span>Adaptamos la pieza a tu muro: del acento pequeño al tapiz de gran formato.</span>
+              <i class="proyectos__ico" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="4" y="16" width="40" height="16" rx="1"/><path d="M10 16v6M16 16v9M22 16v6M28 16v9M34 16v6M40 16v9"/></svg></i></li>
+            <li class="reveal" style="--d:.26s"><b>En tus colores y con tu diseño</b><span>Definimos contigo la paleta y el diseño para que la pieza dialogue con tu espacio.</span>
+              <i class="proyectos__ico" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="17" cy="19" r="10"/><circle cx="31" cy="19" r="10"/><circle cx="24" cy="31" r="10"/></svg></i></li>
+            <li class="reveal" style="--d:.32s"><b>Proyectos especiales</b><span>Piezas únicas para hoteles, restaurantes y desarrollos, como el tapiz enmarcado con esferas que creamos para un hotel o las columnas de yute de un espacio comercial.</span>
+              <i class="proyectos__ico" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M8 42V12l14-6v36M22 42V16l18 6v20M4 42h40M13 16h4M13 23h4M13 30h4M28 27h6M28 34h6"/></svg></i></li>
           </ol>
           <div class="proyectos__ctas reveal" style="--d:.36s">
             <a href="https://wa.me/5213334112709" class="btn" target="_blank" rel="noopener noreferrer" data-wa="proyecto"><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg>Cotizar una pieza a la medida</a>

@@ -555,7 +555,7 @@
      Solo se parte lo que está dentro de un .reveal: si algo falla, el texto queda visible. */
   var PARTIR = '.hero__title, .title, .apartado__t, .step__n, .valores__n';
   var SUAVE = '.quote p, .perso-box .perso, .perso--cierre';
-  var ESCALONAR = '.hero__ctas, .hero__facts, .about__facts, .proyectos__ctas, .steps__cta, .contact__ctas';
+  var ESCALONAR = '.hero__ctas, .hero__facts, .about__facts, .proyectos__ctas, .proyectos__espacios, .steps__cta, .contact__ctas';
   function partir(el, modo, forzar) {
     if (!el || (el.partido && !forzar)) return;
     el.partido = true;
