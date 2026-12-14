@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /_referencia/
+
+# PENDIENTE al tener dominio: crear sitemap.xml y descomentar la línea siguiente con la URL real.
+# Sitemap: https://TU-DOMINIO/sitemap.xml

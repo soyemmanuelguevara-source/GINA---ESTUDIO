@@ -34,6 +34,28 @@ _referencia/          plantilla base original (no se publica)
 - Para sumar más productos (Instagram solo muestra 12 publicaciones por cuenta sin sesión): exportar la cuenta
   (Configuración → Tu actividad → Descargar tu información) y agregar las piezas en `js/productos.js`.
 - Con dominio definido: agregar `canonical`, `og:url` y `og:image` (1200×630) en el `<head>`, y `url` en el JSON-LD.
+## SEO · aparecer primero al buscar «Genia», «Genia arte textil» y «arte textil»
+
+Ya hecho en el código: título y descripción con «Genia Arte Textil» al inicio; H1 con la marca y «arte textil»
+(«Genia · Arte textil contemporáneo · Guadalajara — Tu espacio más lindo, tejido a mano»); datos estructurados
+(nombre del sitio «Genia Arte Textil» y sus variantes, negocio en Guadalajara, catálogo de 6 líneas, Instagram);
+textos con la marca y las palabras clave; íconos para Google, iPhone y Android; `robots.txt`.
+
+Lo que más pesa y solo se puede hacer al publicar (en este orden):
+1. **Dominio propio**, idealmente con la marca: `geniaartetextil.com` / `.mx` (ayuda mucho para «Genia arte textil»).
+   Con el dominio: `canonical`, `og:url`, `og:image` absoluta y `url` en el JSON-LD (ver PENDIENTE en `index.html`),
+   crear `sitemap.xml` y descomentar la línea `Sitemap:` de `robots.txt`.
+2. **Google Search Console**: verificar el dominio, enviar el sitemap y pedir la indexación de la página.
+3. **Perfil de Empresa en Google (Google Maps)** del showroom: nombre «Genia Arte Textil», categoría de arte o
+   decoración, mismo teléfono, el sitio web, fotos de las piezas y reseñas de clientes. Es lo que más ayuda para
+   «arte textil Guadalajara» y para las búsquedas de la marca.
+4. **Enlace al sitio en la biografía de @geniastudio y @geniadecoraciontextil** (mismo nombre y teléfono en todos lados).
+5. Enlaces desde otros sitios: Pinterest, Facebook, directorios de diseño o decoración, proveedores, hoteles y
+   proyectos donde se instalaron piezas.
+
+Expectativa realista: «Genia arte textil» es muy alcanzable en pocas semanas. «Genia» sola compite con otras marcas
+del mismo nombre. «Arte textil» a nivel nacional es muy competida: el objetivo realista es «arte textil Guadalajara».
+
 - Logo: los SVG de `assets/img/` están **vectorizados** del logo publicado en Instagram (640 px). Si existe el vector original, reemplázalos
   (y los símbolos `genia-mark`, `genia-script` y `genia-lockup` al inicio de `index.html`).
 - Confirmar con la dueña que las fotos corresponden a piezas reales que se venden (varias parecen visualizaciones/renders).
