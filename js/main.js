@@ -468,14 +468,14 @@
 
   /* 10 ── FIRMA DEL PIE ──────────────────────────────────────────
      El logo se escribe como una firma cada vez que se llega al final: cada trazo dura según su longitud
-     (velocidad de pluma constante) y empieza cuando termina el anterior; al final aparecen relleno y mitad beige. */
+     (velocidad de pluma constante) y empieza cuando termina el anterior; al final se pone el punto de la i. */
   function firma() {
     var svg = $('[data-firma]'); if (!svg) return;
     if (reduce || !('IntersectionObserver' in window)) { svg.classList.add('is-escribiendo', 'is-escrita'); return; }
     var trazos = $$('.firma__trazo', svg), t = 0, fin = 0, timer = 0;
     trazos.forEach(function (tr, i) {
       var largo = tr.getTotalLength ? tr.getTotalLength() : 300;
-      var vel = tr.classList.contains('firma__aro') ? 900 : tr.classList.contains('firma__rubrica') ? 520 : 760;   // unidades por segundo
+      var vel = tr.classList.contains('firma__aro') ? 1700 : 1100;   // unidades por segundo (aro / trazos de la «g» y «enia»)
       var dur = Math.max(0.28, largo / vel);
       tr.style.setProperty('--dl', t.toFixed(2) + 's'); tr.style.setProperty('--t', dur.toFixed(2) + 's');
       t += dur * (tr.classList.contains('firma__contorno') ? 0.82 : 0.7);     // leve encimado: la pluma no se detiene

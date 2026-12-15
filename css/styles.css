@@ -12,8 +12,7 @@
   --bone: #f4eee5;      /* hueso cálido: fondo base de la página */
   --beige: #ece3d5;     /* beige de marca */
   --sand: #d8cab5;      /* beige profundo: bordes, detalles */
-  --tan: #cbb79a;       /* beige tostado (mitad del logo): acentos y bloque de color */
-  --logo-cafe: #493835; --logo-gris: #4e4b4b; --logo-negro: #050403;   /* círculo del logo: mitad izquierda, mitad derecha, aro y «g» (referencia de la clienta) */
+  --tan: #cbb79a;       /* beige tostado: acentos y bloque de color */
   --ink: #111;          /* negro de marca */
   --ink-soft: #3b3731;
   --muted: #6b6152;     /* texto secundario (contraste AA sobre blanco y bone) */
@@ -114,15 +113,10 @@ html.pl-fast .preloader { --sp: .45; }
 .preloader.is-gone { pointer-events: none; }   /* la cortina ya se abrió: no debe bloquear clics mientras termina de salir */
 .pl-stage { position: absolute; left: 50%; top: 50%; width: clamp(290px, 56vw, 760px); transform: translate(-50%, -50%); transition: opacity .55s var(--ease), transform .8s var(--ease); }
 .pl-logo { display: block; width: 100%; height: auto; overflow: visible; }
-/* Escritura: aro → aparecen las mitades (negro y beige tostado) → el hilo claro de la g corta el círculo → "enia" se escribe → texto (tiempos en el SVG: --dl, --t) */
-.pl-fill { opacity: 0; transform-box: fill-box; transform-origin: center; transform: scale(.9); animation: pl-in .8s calc(var(--dl) * var(--sp)) cubic-bezier(.2, .8, .2, 1) forwards; }
-@keyframes pl-in { to { opacity: 1; transform: none; } }
-.pl-s { stroke-dasharray: 1 2; stroke-dashoffset: 1.01; animation: pl-draw calc(var(--t) * var(--sp)) calc(var(--dl) * var(--sp)) cubic-bezier(.6, .05, .3, 1) forwards; }
-@keyframes pl-draw { to { stroke-dashoffset: 0; } }
-/* "enia" se escribe: una máscara con borde suave avanza de izquierda a derecha, como una pluma */
-.pl-pluma { transform-box: fill-box; transform: translateX(-100%); animation: pl-pluma 1.5s calc(1.8s * var(--sp)) cubic-bezier(.45, 0, .25, 1) forwards; }
+/* Escritura: una máscara con borde suave avanza de izquierda a derecha, como una pluma (aro y «g» → «enia»), y luego sube «Arte Textil Studio» letra por letra */
+.pl-pluma { transform-box: fill-box; transform: translateX(-100%); animation: pl-pluma 2.3s calc(.25s * var(--sp)) cubic-bezier(.45, 0, .25, 1) forwards; }
 @keyframes pl-pluma { to { transform: translateX(0); } }
-.pl-txt path { opacity: 0; transform: translateY(12px); animation: pl-up .7s calc((3.1s + var(--k) * .04s) * var(--sp)) var(--ease) forwards; }
+.pl-txt path { opacity: 0; transform: translateY(12px); animation: pl-up .7s calc((2.4s + var(--k) * .04s) * var(--sp)) var(--ease) forwards; }
 @keyframes pl-up { to { opacity: 1; transform: none; } }
 .pl-meta { position: absolute; left: var(--pad); right: var(--pad); bottom: 24px; display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; font: 400 .64rem/1.4 var(--f-ui); letter-spacing: .26em; text-transform: uppercase; color: var(--muted); transition: opacity .5s var(--ease); }
 .preloader.is-leaving .pl-stage { opacity: 0; transform: translate(-50%, calc(-50% - 28px)); }
@@ -145,9 +139,9 @@ html.pl-fast .preloader { --sp: .45; }
 .header.is-scrolled { background: rgba(236, 227, 213, .94); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: 0 1px 0 var(--line); }
 .header__inner { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
 .logo { display: inline-flex; align-items: center; }
-.logo__word { height: 66px; width: auto; aspect-ratio: 862 / 342; color: inherit; flex: none; --mark-sw: 17; --word-sw: 4.5; transition: height .45s var(--ease); }
+.logo__word { height: 66px; width: auto; aspect-ratio: 1194 / 503; color: inherit; flex: none; transition: height .45s var(--ease); }
 /* Al hacer scroll el logo se reduce con suavidad para dejar protagonismo al contenido */
-.header.is-scrolled .logo__word { height: 54px; --word-sw: 5.5; }
+.header.is-scrolled .logo__word { height: 54px; }
 .logo--pie { display: inline-block; }
 .logo__lockup { display: block; width: clamp(260px, 30vw, 400px); height: auto; }
 .nav ul { display: flex; gap: clamp(20px, 3vw, 44px); }
@@ -393,23 +387,18 @@ html.pl-fast .preloader { --sp: .45; }
 .footer a:hover { opacity: .6; }
 /* Firma del pie: el logo se escribe trazo a trazo al llegar (los tiempos los calcula main.js según la longitud de cada trazo) */
 .footer__giant { margin: clamp(40px, 7vw, 90px) auto 0; width: min(100%, 1100px); }
-.footer__firma { display: block; width: 100%; height: auto; overflow: visible; }
-.firma__trazo { fill: none; stroke: var(--beige); stroke-opacity: .62; stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round;
-  stroke-dasharray: 1 2; stroke-dashoffset: 1.01; transition: stroke-opacity 1.6s var(--ease); }
-.firma__aro, .firma__g { stroke-width: 2.6; }
-.firma__rubrica { stroke-width: 2; }
+.footer__firma { display: block; width: 100%; height: auto; overflow: visible; color: var(--beige); opacity: .5; transition: opacity 1.6s var(--ease); }
+.footer__firma.is-escrita { opacity: .3; }   /* opacidad en todo el SVG (no por trazo): los cruces no se oscurecen */
+.firma__trazos { stroke: currentColor; }
+.firma__trazo { stroke-dasharray: 1 2; stroke-dashoffset: 1.01; }
 .footer__firma.is-escribiendo .firma__trazo { animation: firma-trazo var(--t, 1s) var(--dl, 0s) cubic-bezier(.5, .05, .4, 1) forwards; }
 @keyframes firma-trazo { to { stroke-dashoffset: 0; } }
-.firma__relleno, .firma__mitad { opacity: 0; transition: opacity 1.8s var(--ease); }
-.firma__relleno { fill: var(--beige); }
-.firma__mitad { fill: var(--tan); }
-.footer__firma.is-escrita .firma__relleno { opacity: .16; }
-.footer__firma.is-escrita .firma__mitad { opacity: .2; }
-.footer__firma.is-escrita .firma__contorno { stroke-opacity: .32; }
+.firma__punto { fill: currentColor; opacity: 0; transform-box: fill-box; transform-origin: center; transform: scale(.4); transition: opacity .5s var(--ease), transform .5s cubic-bezier(.3, 1.6, .5, 1); }
+.footer__firma.is-escrita .firma__punto { opacity: 1; transform: none; }
 /* Sin animación: la firma se muestra terminada */
 @media (prefers-reduced-motion: reduce) {
   .firma__trazo { stroke-dashoffset: 0; }
-  .firma__relleno { opacity: .16; } .firma__mitad { opacity: .2; }
+  .firma__punto { opacity: 1; transform: none; }
 }
 .footer__copy { margin-top: 36px; padding-top: 22px; border-top: 1px solid rgba(236, 227, 213, .16); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; color: var(--sand); font-size: .8rem; }
 
@@ -676,8 +665,8 @@ dialog::backdrop { background: rgba(17, 17, 17, .5); -webkit-backdrop-filter: bl
 }
 @media (max-width: 560px) {
   :root { --h: 76px; }
-  .logo__word { height: 54px; --word-sw: 5.5; }
-  .header.is-scrolled .logo__word { height: 46px; --word-sw: 6.5; }
+  .logo__word { height: 54px; }
+  .header.is-scrolled .logo__word { height: 46px; }
   .pl-meta > span:first-child { white-space: nowrap; letter-spacing: .2em; }
   .grid { gap: 32px 14px; }
   .card__row { flex-direction: column; gap: 6px; }
