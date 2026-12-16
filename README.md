@@ -6,12 +6,14 @@ Sitio estático (HTML + CSS + JS, sin dependencias). La compra se cierra por Wha
 
 ```
 index.html            página completa (secciones comentadas)
+galeria.html          galería de fotos (se abre desde el menú; repite encabezado, menú, pie y cotización de index.html)
 css/styles.css        estilos (paleta blanco · beige · negro)
 js/productos.js       ← CATÁLOGO: productos, precios, medidas, colores
 js/main.js            loader, carrito, ficha de producto, mensaje de WhatsApp
 assets/img/           logo (genia-logo*.svg, genia-monograma.svg), favicon.svg, og-image.png
 assets/img/hero/      fotos de portada y del estudio
 assets/img/productos/ una foto por producto
+assets/img/galeria/   fotos de la página de galería
 _referencia/          plantilla base original (no se publica)
 ```
 
@@ -33,7 +35,7 @@ _referencia/          plantilla base original (no se publica)
 - Confirmar los textos marcados como PENDIENTE en `index.html` (tiempos, envíos, formas de pago).
 - Para sumar más productos (Instagram solo muestra 12 publicaciones por cuenta sin sesión): exportar la cuenta
   (Configuración → Tu actividad → Descargar tu información) y agregar las piezas en `js/productos.js`.
-- Con dominio definido: agregar `canonical`, `og:url` y `og:image` (1200×630) en el `<head>`, y `url` en el JSON-LD.
+- Si cambia el dominio: reemplazar `gina-studio-ten.vercel.app` en `index.html` (canonical, Open Graph y JSON-LD).
 ## SEO · aparecer primero al buscar «Genia», «Genia arte textil» y «arte textil»
 
 Ya hecho en el código: título y descripción con «Genia Arte Textil» al inicio; H1 con la marca y «arte textil»
@@ -43,8 +45,7 @@ textos con la marca y las palabras clave; íconos para Google, iPhone y Android;
 
 Lo que más pesa y solo se puede hacer al publicar (en este orden):
 1. **Dominio propio**, idealmente con la marca: `geniaartetextil.com` / `.mx` (ayuda mucho para «Genia arte textil»).
-   Con el dominio: `canonical`, `og:url`, `og:image` absoluta y `url` en el JSON-LD (ver PENDIENTE en `index.html`),
-   crear `sitemap.xml` y descomentar la línea `Sitemap:` de `robots.txt`.
+   Con el dominio: reemplazar `gina-studio-ten.vercel.app` en `index.html`, crear `sitemap.xml` y descomentar la línea `Sitemap:` de `robots.txt`.
 2. **Google Search Console**: verificar el dominio, enviar el sitemap y pedir la indexación de la página.
 3. **Perfil de Empresa en Google (Google Maps)** del showroom: nombre «Genia Arte Textil», categoría de arte o
    decoración, mismo teléfono, el sitio web, fotos de las piezas y reseñas de clientes. Es lo que más ayuda para

@@ -11,7 +11,7 @@
   <script>
     (function (h) {
       h.classList.add('js');
-      try { if (!matchMedia('(prefers-reduced-motion: reduce)').matches) h.classList.add('is-loading'); } catch (e) {}
+      try { if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !(location.hash && sessionStorage.getItem('genia-intro'))) h.classList.add('is-loading'); } catch (e) {}
       try { if (sessionStorage.getItem('genia-intro')) h.classList.add('pl-fast'); } catch (e) {}   // 2.ª visita: intro corta
       setTimeout(function () { if (!h.classList.contains('js-ready')) h.classList.remove('js', 'is-loading'); }, 5000);
     })(document.documentElement);
@@ -19,50 +19,67 @@
 
   <!-- ══════════════ SEO ══════════════
        Palabras clave objetivo: «Genia», «Genia arte textil», «arte textil (Guadalajara)». Ver README · SEO.
-       PENDIENTE: cuando exista el dominio, agregar <link rel="canonical">, og:url y og:image (URL absoluta, 1200×630)
-       y poner la URL en "url" del JSON-LD. -->
+       Las direcciones absolutas usan gina-studio-ten.vercel.app. Si cambia el dominio, reemplazarlas todas
+       (canonical, og:url, og:image, twitter:image y JSON-LD). -->
   <title>Genia Arte Textil | Arte textil hecho a mano en Guadalajara</title>
   <meta name="description" content="Genia Arte Textil: arte textil contemporáneo hecho a mano en Guadalajara. Cuadros 3D, tejidos, tapices y lámparas personalizables en medida, color y diseño.">
   <meta name="author" content="Genia Estudio Artesanal">
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#ECE3D5">
 
+  <link rel="canonical" href="https://gina-studio-ten.vercel.app/">
+
   <meta property="og:type" content="website">
+  <meta property="og:url" content="https://gina-studio-ten.vercel.app/">
+  <meta property="og:image" content="https://gina-studio-ten.vercel.app/assets/img/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta property="og:locale" content="es_MX">
   <meta property="og:site_name" content="Genia Arte Textil">
   <meta property="og:title" content="Genia Arte Textil | Tu espacio más lindo, tejido a mano">
   <meta property="og:image:alt" content="Logo de Genia Arte Textil sobre fondo beige">
   <meta property="og:description" content="Arte textil contemporáneo hecho a mano en Guadalajara: arte textil 3D, cuadros tejidos, piezas a gran formato y lámparas, también a la medida para hogares, hoteles y oficinas. Cotiza por WhatsApp.">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://gina-studio-ten.vercel.app/assets/img/og-image.png">
   <meta name="twitter:title" content="Genia Arte Textil | Tu espacio más lindo, tejido a mano">
   <meta name="twitter:description" content="Arte textil contemporáneo hecho a mano en Guadalajara: arte textil 3D, cuadros tejidos, piezas a gran formato y lámparas, también a la medida para hogares, hoteles y oficinas. Cotiza por WhatsApp.">
 
-  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
-  <link rel="icon" type="image/png" sizes="192x192" href="assets/img/icono-192.png">
-  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-  <!-- PENDIENTE: og:image necesita URL absoluta con el dominio → assets/img/og-image.png (1200×630, ya generada). -->
+  <!-- favicon.ico (fondo beige, trazo reforzado) es el que piden los buscadores en la raíz.
+       El ?v=genia evita que el navegador muestre un ícono guardado de otro proyecto en la misma dirección local. -->
+  <link rel="icon" href="/favicon.ico?v=genia" sizes="48x48">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg?v=genia">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/img/icono-192.png?v=genia">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png?v=genia">
 
   <!-- Datos estructurados (schema.org). WebSite.name es el nombre del sitio que Google muestra en los resultados.
-       Sin dirección exacta, horarios, reseñas ni precios: no están confirmados.
-       PENDIENTE con dominio: "url" en WebSite y Store, y logo/image con URL absoluta. -->
+       primaryImageOfPage = logo cuadrado, la imagen que se sugiere como miniatura del resultado.
+       Sin dirección exacta, horarios, reseñas ni precios: no están confirmados. -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@graph": [
       {
         "@type": "WebSite",
+        "url": "https://gina-studio-ten.vercel.app/",
         "name": "Genia Arte Textil",
         "alternateName": ["Genia", "Genia Estudio Artesanal", "Genia Studio"],
         "inLanguage": "es-MX"
       },
       {
+        "@type": "WebPage",
+        "url": "https://gina-studio-ten.vercel.app/",
+        "name": "Genia Arte Textil",
+        "primaryImageOfPage": { "@type": "ImageObject", "url": "https://gina-studio-ten.vercel.app/assets/img/logo-buscador.png", "width": 1200, "height": 1200 }
+      },
+      {
         "@type": "Store",
+        "url": "https://gina-studio-ten.vercel.app/",
         "name": "Genia Estudio Artesanal",
         "alternateName": ["Genia Arte Textil", "Genia", "Genia Studio", "Genia deco artesanal"],
         "slogan": "Embellecemos espacios",
         "description": "Genia Arte Textil es un estudio de arte textil contemporáneo en Guadalajara: arte textil 3D, cuadros de tejido intuitivo, arte textil lineal, decoración de pared, piezas a gran formato y lámparas hechas a mano, personalizables en medida, color y diseño para hogares, hoteles y proyectos. Showroom en Guadalajara y envíos a todo México.",
-        "logo": "assets/img/genia-logo.svg",
-        "image": "assets/img/og-image.png",
+        "logo": "https://gina-studio-ten.vercel.app/assets/img/logo-buscador.png",
+        "image": "https://gina-studio-ten.vercel.app/assets/img/logo-buscador.png",
         "telephone": "+5213334112709",
         "address": { "@type": "PostalAddress", "addressLocality": "Guadalajara", "addressRegion": "Jalisco", "addressCountry": "MX" },
         "areaServed": { "@type": "Country", "name": "México" },
@@ -140,6 +157,7 @@
           <li><a href="#como-pedir">Cómo cotizar</a></li>
           <li><a href="#proyectos">A la medida</a></li>
           <li><a href="#estudio">El estudio</a></li>
+          <li><a href="galeria.html">Galería</a></li>
           <li><a href="#preguntas">Preguntas</a></li>
         </ul>
       </nav>
@@ -162,8 +180,9 @@
         <li><a href="#como-pedir"><span>02</span>Cómo cotizar</a></li>
         <li><a href="#proyectos"><span>03</span>A la medida</a></li>
         <li><a href="#estudio"><span>04</span>El estudio</a></li>
-        <li><a href="#preguntas"><span>05</span>Preguntas</a></li>
-        <li><a href="#contacto"><span>06</span>Contacto</a></li>
+        <li><a href="galeria.html"><span>05</span>Galería</a></li>
+        <li><a href="#preguntas"><span>06</span>Preguntas</a></li>
+        <li><a href="#contacto"><span>07</span>Contacto</a></li>
       </ul>
     </nav>
     <div class="menu__foot">
@@ -226,13 +245,12 @@
          hecho a mano, a la medida y en tus colores, espacios particulares y empresariales, envíos a todo México).
     ══════════════════════════════════════════════════════ -->
     <section class="valores" aria-label="Por qué elegir Genia">
-      <!-- Una foto por valor (assets/img/valores/, 960×720, recorte 4:3). 03 es foto real de Genia: columnas de yute instaladas en un
+      <!-- Una foto por valor (assets/img/valores/, 960×720, recorte 4:3). 01: tejido de fibra en el taller. 03: columnas de yute en un
            espacio comercial (su acercamiento es la tarjeta «Columnas de yute · Proyecto comercial»).
-           01, 02 y 04 son de Pexels, licencia libre para uso comercial, sin atribución obligatoria:
-           01 pexels.com/photo/5467463 · 02 pexels.com/photo/5467458 · 04 pexels.com/photo/7490849 -->
+           02 y 04: Pexels, licencia libre para uso comercial, sin atribución obligatoria (photo/5467458 · photo/7490849). -->
       <div class="container">
         <ul class="valores__lista">
-          <li class="reveal"><div class="media valores__foto" data-foto="Manos anudando macramé"><img src="assets/img/valores/hecho-a-mano.jpg" alt="Manos anudando cordón de macramé negro sobre una vara de madera" width="960" height="720" loading="lazy" decoding="async"></div><span class="valores__n">01</span><b>Hecho a mano</b><p>Cada pieza se elabora de forma artesanal en nuestro estudio de Guadalajara.</p></li>
+          <li class="reveal"><div class="media valores__foto" data-foto="Manos tejiendo fibra natural"><img src="assets/img/valores/hecho-a-mano.jpg" alt="Manos entrelazando fibra natural en un tejido de gran formato" width="960" height="720" loading="lazy" decoding="async"></div><span class="valores__n">01</span><b>Hecho a mano</b><p>Cada pieza se elabora de forma artesanal en nuestro estudio de Guadalajara.</p></li>
           <li class="reveal" style="--d:.08s"><div class="media valores__foto" data-foto="Cordones en los colores de Genia"><img src="assets/img/valores/a-tu-medida.jpg" alt="Manos sosteniendo rollos de cordón en crudo, terracota, verde olivo y negro" width="960" height="720" loading="lazy" decoding="async"></div><span class="valores__n">02</span><b>A tu medida</b><p>Ajustamos medidas, colores y diseño para que la pieza encaje perfecto en tu muro.</p></li>
           <li class="reveal" style="--d:.16s"><div class="media valores__foto" data-foto="Proyecto de Genia en un espacio comercial"><img src="assets/img/valores/proyecto-comercial.jpg" alt="Muros de un espacio comercial vestidos con columnas de yute envuelto de Genia en azules y naranja, sobre bancas azules" width="960" height="720" loading="lazy" decoding="async"></div><span class="valores__n">03</span><b>Hogares y proyectos</b><p>Diseñamos para casas, hoteles, oficinas y desarrollos inmobiliarios.</p></li>
           <li class="reveal" style="--d:.24s"><div class="media valores__foto" data-foto="Asesoría con muestras"><img src="assets/img/valores/atencion-personal.jpg" alt="Asesora sonriente mostrando un tablero de muestras de materiales a sus clientas" width="960" height="720" loading="lazy" decoding="async"></div><span class="valores__n">04</span><b>Atención personal</b><p>Cotizas por WhatsApp y te acompañamos al elegir la pieza ideal.</p></li>
@@ -382,7 +400,7 @@
     </section>
 
 
-    <!-- INSTAGRAM — las dos cuentas de la marca -->
+      <!-- INSTAGRAM — las dos cuentas de la marca -->
     <section class="section section--ink" id="instagram" aria-labelledby="ig-title">
       <div class="container">
         <div class="section__head">
@@ -408,7 +426,9 @@
          Ordenadas por objeción de compra. Confirmado en sus publicaciones: a la medida, proyectos para hotel, showroom, envíos y que existen
          "formas de pago" (historia destacada). PENDIENTE (dueña): tiempos típicos, costos de envío y formas de pago concretas.
     ══════════════════════════════════════════════════════ -->
-    <section class="section section--bone" id="preguntas" aria-labelledby="faq-title">
+    <section class="section section--bone faq-foto" id="preguntas" aria-labelledby="faq-title">
+      <!-- Túnel de aros: ocupa la mitad izquierda, se queda fijo mientras se leen las preguntas y se funde con el fondo (css · 17). -->
+      <div class="faq-foto__fondo" aria-hidden="true"><div class="faq-foto__marco"><img src="assets/img/fondos/preguntas.jpg" alt="" width="760" height="1356" loading="lazy" decoding="async"></div></div>
       <div class="container faq">
         <div class="faq__side">
           <p class="eyebrow reveal">Preguntas frecuentes</p>
@@ -464,6 +484,7 @@
             <li><a href="#como-pedir">Cómo cotizar</a></li>
             <li><a href="#proyectos">Piezas a la medida</a></li>
             <li><a href="#estudio">El estudio</a></li>
+            <li><a href="galeria.html">Galería</a></li>
             <li><a href="#preguntas">Preguntas</a></li>
           </ul>
         </nav>

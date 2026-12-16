@@ -423,7 +423,10 @@
     d.addEventListener('click', function (e) {
       if (e.target === d || e.target.closest('[data-close]')) cerrarDialogo(d);
       var go = e.target.closest('[data-close-go]');
-      if (go) { var t = $(go.getAttribute('data-close-go')); if (t) t.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); }
+      if (go) {
+        var destino = go.getAttribute('data-close-go'), t = $(destino);
+        if (t) t.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); else location.href = 'index.html' + destino;   // desde galeria.html
+      }
     });
     d.addEventListener('close', liberarScroll);
   });
