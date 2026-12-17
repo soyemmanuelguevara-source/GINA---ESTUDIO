@@ -190,7 +190,7 @@ html.pl-fast .preloader { --sp: .45; }
 .eyebrow--centro::after { content: ''; width: 28px; height: 1px; background: currentColor; }
 .hero__title { width: 100%; font: 300 clamp(3.1rem, 8vw, 7.4rem)/.96 var(--f-display); letter-spacing: -.022em; margin-top: 0; color: var(--ink); text-wrap: balance; }
 /* Lema con la caligrafía del logo (dos líneas); el ancho se limita también por el alto para pantallas bajas */
-.hero__lema { display: block; width: min(100%, 660px, max(290px, 108vh)); height: auto; margin: 0 auto; overflow: visible; }
+.hero__lema { display: block; width: min(100%, max(190px, 58%), 250px); height: auto; margin: 0 auto; overflow: visible; }
 .hero__sub { margin-top: 30px; color: var(--ink); font: 300 clamp(.92rem, 1.35vw, 1.14rem)/1.9 var(--f-ui); letter-spacing: .18em; text-transform: uppercase; }
 .hero__sub span { display: block; text-wrap: balance; }
 .hero__sub strong { font-weight: 600; }
@@ -226,7 +226,7 @@ html.pl-fast .preloader { --sp: .45; }
 .nav a { font-size: .8rem; letter-spacing: .15em; }
 .header__cta { font-size: .76rem; }
 .hero .eyebrow { color: var(--ink); font-weight: 600; font-size: clamp(.8rem, 1.02vw, .9rem); letter-spacing: .15em; line-height: 1.7; }
-.hero__lema g[stroke] { stroke-width: 16; }
+.hero__lema g[stroke] { stroke-width: 18; }   /* un poco más grueso: al ser pequeño, el trazo fino se pierde */
 .hero__sub { font-weight: 400; font-size: clamp(1.08rem, 1.6vw, 1.38rem); line-height: 1.65; letter-spacing: .1em; }
 .hero__sub strong { font-weight: 600; }
 .hero .btn { font-weight: 600; font-size: .83rem; letter-spacing: .13em; padding: 1.3em 2em; }
@@ -252,7 +252,7 @@ html.pl-fast .preloader { --sp: .45; }
   .hero__extra { grid-area: extra; align-self: start; }
   .hero__arte { position: absolute; z-index: -1; right: 0; bottom: 0; width: auto; height: min(100%, 64vw); aspect-ratio: 16 / 10; margin: 0; }
   .hero__title .eyebrow { margin-bottom: clamp(10px, 2.4vh, 26px); }
-  .hero__lema { width: min(100%, 590px, max(300px, 65vh)); }
+  .hero__lema { width: min(100%, 330px, max(220px, 40vh)); }
   .hero__sub { margin-top: clamp(12px, 2.8vh, 30px); }
   .hero__ctas { margin-top: clamp(16px, 3.2vh, 34px); }
   /* los tres datos en columnas, separadas por una línea: se leen de un vistazo */
@@ -572,7 +572,6 @@ dialog::backdrop { background: rgba(17, 17, 17, .5); -webkit-backdrop-filter: bl
 .pd__thumb { width: 64px; height: 64px; overflow: hidden; opacity: .55; outline: 1px solid transparent; transition: opacity .3s, outline-color .3s; }
 .pd__thumb img { width: 100%; height: 100%; object-fit: cover; }
 .pd__thumb:hover, .pd__thumb[aria-current='true'] { opacity: 1; outline-color: var(--ink); }
-.pd__quote { font: 400 .7rem/1 var(--f-ui); letter-spacing: .2em; text-transform: uppercase; color: var(--ink); padding: 10px 0; border-block: 1px solid var(--line); }
 .pd__ficha { margin: 0; display: grid; gap: 8px; }
 .pd__ficha div { display: grid; grid-template-columns: 9.5em 1fr; gap: 12px; font-size: .9rem; }
 .pd__ficha dt { font: 400 .64rem/1.9 var(--f-ui); letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
@@ -976,6 +975,39 @@ dialog::backdrop { background: rgba(17, 17, 17, .5); -webkit-backdrop-filter: bl
 
 /* Menú móvil en pantallas cortas (iPhone SE y similares): renglones más juntos para que quepan los siete */
 @media (min-height: 541px) and (max-height: 720px) { .menu li a { padding-block: 13px; } }
+
+/* 19 ── PRECIOS DEL CATÁLOGO (dic-2026: catálogo oficial 2025-2026, MXN sin IVA) ─────
+   Tarjeta: medidas en gris y precio en negro · Subtítulos de grupo dentro del apartado · Ficha: precio grande que
+   cambia con la medida elegida · Cotización: precio por línea y total estimado. */
+/* La tarjeta es un <button>: el navegador centra su contenido en vertical cuando la fila es más alta (nombres de 2 líneas).
+   Como columna flexible, la foto siempre arranca arriba y todas las fotos de la fila quedan alineadas */
+.card__open { display: flex; flex-direction: column; justify-content: flex-start; }
+.card__precio { display: block; margin-top: 8px; font: 500 1.02rem/1.2 var(--f-ui); letter-spacing: .01em; color: var(--ink); }
+.apartado__iva { margin-top: 8px; font: 400 .78rem/1.5 var(--f-ui); color: var(--muted); }
+.grid > .grupo { grid-column: 1 / -1; display: flex; align-items: center; gap: 18px; margin-bottom: calc(clamp(36px, 5vw, 64px) * -.45);
+  font: 500 .78rem/1 var(--f-ui); letter-spacing: .2em; text-transform: uppercase; color: var(--ink); }
+.grid > .grupo::after { content: ''; flex: 1; height: 1px; background: var(--line); }
+.grid > .grupo:not(:first-child) { margin-top: clamp(8px, 1.6vw, 20px); }
+/* En la ficha la foto se ve COMPLETA (muchas fotos del catálogo son horizontales): sin recortar la pieza */
+.pd__media img { object-fit: contain; object-position: 50% 50% !important; }
+/* Escritorio (ficha a dos columnas): la foto queda fija a la vista mientras se lee y se elige la medida */
+@media (min-width: 861px) {
+  .pd[open] .pd__gal { position: sticky; top: 0; align-self: start; height: min(92vh, 760px); height: min(92dvh, 760px); }
+  .pd[open] .pd__media { min-height: 0; }
+}
+.pd__precio { display: grid; gap: 4px; padding: 14px 0; border-block: 1px solid var(--line); }
+.pd__monto { font: 400 clamp(1.7rem, 2.6vw, 2.15rem)/1.05 var(--f-display); color: var(--ink); }
+.pd__iva { font: 400 .8rem/1.45 var(--f-ui); color: var(--muted); }
+.opt__row--precios label > span { display: flex; align-items: baseline; gap: .8em; }
+.opt__row--precios label > span em { font-style: normal; font-weight: 600; letter-spacing: .02em; }
+.line__precio { margin-top: 6px; font: 500 .9rem/1.3 var(--f-ui); color: var(--ink); }
+.cart__total--suma span small { font-size: .9em; letter-spacing: .12em; color: var(--muted); }
+.cart__pend { margin-top: -4px; font-size: .8rem; line-height: 1.45; color: var(--muted); }
+.cart__pend[hidden] { display: none; }
+@media (max-width: 560px) {
+  .card__precio { font-size: .92rem; }
+  .grid > .grupo { font-size: .72rem; letter-spacing: .16em; }
+}
 
 /* Movimiento reducido: sin animaciones decorativas */
 @media (prefers-reduced-motion: reduce) {

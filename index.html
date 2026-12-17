@@ -56,7 +56,7 @@
 
   <!-- Datos estructurados (schema.org). WebSite.name es el nombre del sitio que Google muestra en los resultados.
        primaryImageOfPage = logo cuadrado, la imagen que se sugiere como miniatura del resultado.
-       Sin dirección exacta, horarios, reseñas ni precios: no están confirmados. -->
+       Sin dirección exacta, horarios ni reseñas: no están confirmados. priceRange sale del catálogo 2025-2026 (MXN, sin IVA). -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -84,6 +84,8 @@
         "logo": "https://gina-studio-ten.vercel.app/assets/img/logo-buscador.png",
         "image": "https://gina-studio-ten.vercel.app/assets/img/logo-buscador.png",
         "telephone": "+5213334112709",
+        "priceRange": "$580 – $11,000 MXN",
+        "currenciesAccepted": "MXN",
         "address": { "@type": "PostalAddress", "addressLocality": "Guadalajara", "addressRegion": "Jalisco", "addressCountry": "MX" },
         "areaServed": { "@type": "Country", "name": "México" },
         "knowsAbout": ["Arte textil", "Arte textil contemporáneo", "Arte textil 3D", "Tejido intuitivo", "Arte textil lineal", "Decoración de pared", "Tapices de gran formato", "Lámparas de macramé", "Decoración textil a la medida"],
@@ -267,7 +269,7 @@
     <!-- ══════════════════════════════════════════════════════
          COLECCIÓN — la tienda, por apartados. Se genera desde js/productos.js:
          navegación fija de apartados, tarjetas (2.ª foto al pasar el cursor), ficha con galería y lista de cotización → WhatsApp.
-         Sin precios: cada pieza se cotiza.
+         Precios del catálogo oficial 2025-2026 (MXN, sin IVA); lo que no está en el catálogo se cotiza.
     ══════════════════════════════════════════════════════ -->
     <section class="section coleccion" id="coleccion" aria-labelledby="coleccion-title">
       <div class="container">
@@ -275,7 +277,7 @@
           <div>
             <p class="eyebrow reveal">La colección</p>
             <h2 class="title reveal" id="coleccion-title" style="--d:.08s">Piezas para <em>vestir tu espacio.</em></h2>
-            <p class="lead reveal" style="--d:.16s">Seis líneas de arte textil hechas a mano. Abre cada pieza para verla de cerca, agrégala a tu cotización y recibe el precio por WhatsApp.</p>
+            <p class="lead reveal" style="--d:.16s">Seis líneas de arte textil hechas a mano, con su precio. Abre cada pieza, elige la medida, agrégala a tu cotización y envíala por WhatsApp.</p>
           </div>
           <aside class="perso-box reveal" style="--d:.24s" aria-label="Personalización">
             <small>Hecho para tu espacio</small>
@@ -290,7 +292,7 @@
           <noscript><p class="shop__empty">Para ver la colección activa JavaScript, o <a class="link-line" href="https://wa.me/5213334112709">pide el catálogo por WhatsApp</a>.</p></noscript>
         </div>
         <div class="shop__note reveal">
-          <p>Cada pieza se elabora a mano y se cotiza según medida, color y diseño: te respondemos por WhatsApp con precio, tiempo de elaboración y envío.
+          <p>Precios de catálogo en pesos mexicanos, sin IVA. Cada pieza se elabora a mano: si necesitas otra medida, color o diseño, te la cotizamos por WhatsApp junto con el tiempo de elaboración y el envío.
             <span class="shop__extra">También hacemos cojines, espejos, bolsos y maceteros: pregúntanos por ellos.</span></p>
           <a class="link-line" href="https://wa.me/5213334112709" target="_blank" rel="noopener noreferrer" data-wa="proyecto">¿Otra medida o color? Cotiza a la medida</a>
         </div>
@@ -298,7 +300,7 @@
     </section>
 
     <!-- ══════════════════════════════════════════════════════
-         CÓMO COTIZAR — la "pasarela" es WhatsApp: no hay precios ni pago en línea.
+         CÓMO COTIZAR — la "pasarela" es WhatsApp: precios de catálogo a la vista, sin pago en línea.
     ══════════════════════════════════════════════════════ -->
     <section class="section section--ink con-fondo" id="como-pedir" aria-labelledby="pedir-title">
       <div class="fondo" aria-hidden="true"><img src="assets/img/fondos/cotizar.jpg" alt="" width="1080" height="1080" loading="lazy" decoding="async"></div>
@@ -308,9 +310,9 @@
           <h2 class="title reveal" id="pedir-title" style="--d:.08s">Cotizar es tan fácil como <em>escribir un mensaje.</em></h2>
         </div>
         <ol class="steps">
-          <li class="step reveal"><span class="step__n">01</span><h3>Elige tus piezas</h3><p>Recorre los apartados, abre cada pieza y agrégala a tu cotización: como en la foto o a la medida.</p></li>
-          <li class="step reveal" style="--d:.1s"><span class="step__n">02</span><h3>Envía tu cotización</h3><p>Con un toque se abre WhatsApp con tus piezas, medidas y colores ya escritos. Sin formularios ni registros.</p></li>
-          <li class="step reveal" style="--d:.2s"><span class="step__n">03</span><h3>Recibe tu propuesta</h3><p>Te enviamos precio, tiempo de elaboración y envío, sin compromiso. Al confirmar, comenzamos a hacer tu pieza a mano.</p></li>
+          <li class="step reveal"><span class="step__n">01</span><h3>Elige tus piezas</h3><p>Recorre los apartados, abre cada pieza, elige la medida y agrégala a tu cotización. ¿Otra medida o color? Pídela a la medida.</p></li>
+          <li class="step reveal" style="--d:.1s"><span class="step__n">02</span><h3>Envía tu cotización</h3><p>Con un toque se abre WhatsApp con tus piezas, medidas, colores y precios ya escritos. Sin formularios ni registros.</p></li>
+          <li class="step reveal" style="--d:.2s"><span class="step__n">03</span><h3>Recibe tu propuesta</h3><p>Te confirmamos precio final, tiempo de elaboración y envío, sin compromiso. Al confirmar, comenzamos a hacer tu pieza a mano.</p></li>
         </ol>
         <div class="steps__cta reveal">
           <a href="#coleccion" class="btn btn--light">Elegir mis piezas <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
@@ -441,7 +443,8 @@
           <h2 class="title reveal" id="faq-title" style="--d:.08s">Antes de <em>escribirnos.</em></h2>
         </div>
         <div class="faq__list reveal" data-faq>
-          <details class="faq__item"><summary>¿Por qué no hay precios en la página?</summary><p>Porque cada pieza se hace a mano y puede adaptarse en medida y color. Arma tu cotización y te enviamos el precio exacto por WhatsApp, sin compromiso.</p></details>
+          <details class="faq__item"><summary>¿Cuánto cuestan las piezas?</summary><p>Cada pieza muestra su precio de catálogo, en pesos mexicanos y sin IVA: cuadros desde $2,500, tapices desde $1,600, acentos decorativos desde $580, tubos desde $750 por pieza, lámparas desde $1,100 y nudos de gran formato desde $2,800. Si buscas otra medida, color o diseño, te lo cotizamos por WhatsApp, sin compromiso.</p></details>
+          <details class="faq__item"><summary>¿Los precios incluyen IVA?</summary><p>No. Todos los precios de la página son en pesos mexicanos y no incluyen IVA. El envío se cotiza aparte, según tu ciudad.</p></details>
           <details class="faq__item"><summary>¿Puedo personalizar una pieza?</summary><p>Sí, es nuestra especialidad. Todas las piezas son personalizables en cuanto a medidas, color y diseño: adaptamos cualquier pieza a tu espacio, tanto en hogares como en espacios empresariales.</p></details>
           <details class="faq__item"><summary>¿Cómo hago mi cotización?</summary><p>Agrega las piezas que te gusten, toca «Enviar cotización por WhatsApp» y se abrirá un chat con tu selección ya escrita. También puedes escribirnos directo al +52 1 33 3411 2709.</p></details>
           <details class="faq__item"><summary>¿Cuánto tarda mi pieza?</summary><p>Depende de la pieza y de la medida, porque se elabora a mano. Te confirmamos el tiempo de elaboración junto con tu cotización.</p></details>
@@ -523,11 +526,11 @@
     <div class="pd__info">
       <p class="pd__cat"><span data-pd-cat></span><span class="pd__ref" data-pd-ref></span></p>
       <h2 class="pd__name" id="pd-name" data-pd-name></h2>
-      <p class="pd__quote">Precio a cotizar · Hecho a mano</p>
+      <div class="pd__precio"><p class="pd__monto" data-pd-precio aria-live="polite"></p><p class="pd__iva" data-pd-precio-nota></p></div>
       <p class="perso perso--ficha">Todas las piezas son personalizables en cuanto a medidas, color y diseño.</p>
       <p class="pd__desc" data-pd-desc></p>
       <dl class="pd__ficha" data-pd-ficha></dl>
-      <fieldset class="opt"><legend>Medida</legend><div class="opt__row" data-pd-medidas></div>
+      <fieldset class="opt"><legend data-pd-medida-leg>Medida</legend><div class="opt__row opt__row--precios" data-pd-medidas></div>
         <div class="field opt__det" data-det-medida hidden><label for="pd-medida-det">¿Qué medida necesitas?</label><input id="pd-medida-det" type="text" maxlength="90" placeholder="Ej. 120 × 80 cm, o el ancho de tu muro" data-pd-medida-det></div></fieldset>
       <fieldset class="opt"><legend>Color</legend><div class="opt__row" data-pd-colores></div>
         <div class="field opt__det" data-det-color hidden><label for="pd-color-det">¿Qué colores buscas?</label><input id="pd-color-det" type="text" maxlength="90" placeholder="Ej. tonos verdes y arena, o los de tu sala" data-pd-color-det></div></fieldset>
@@ -538,7 +541,7 @@
         <button type="button" class="btn btn--block" data-pd-add>Agregar a mi cotización</button>
         <a class="btn btn--ghost btn--block" href="https://wa.me/5213334112709" target="_blank" rel="noopener noreferrer" data-pd-wa><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg>Cotizar esta pieza por WhatsApp</a>
       </div>
-      <p class="pd__nota">Cotización sin compromiso · Te respondemos por WhatsApp</p>
+      <p class="pd__nota">Precios en MXN, sin IVA · Te confirmamos precio final y entrega por WhatsApp</p>
       <a class="pd__ig" href="#" target="_blank" rel="noopener noreferrer" data-pd-ig><svg class="icon" aria-hidden="true"><use href="#i-ig"/></svg><span>Ver publicación en Instagram</span></a>
     </div>
   </dialog>
@@ -552,6 +555,8 @@
     <div class="cart__body" data-cart-body></div>
     <div class="cart__foot" data-cart-foot hidden>
       <p class="cart__total"><span>Piezas</span><b data-cart-piezas>0</b></p>
+      <p class="cart__total cart__total--suma"><span>Total estimado <small>sin IVA</small></span><b data-cart-suma>$0</b></p>
+      <p class="cart__pend" data-cart-pend hidden></p>
       <div class="field"><label for="c-nombre">Tu nombre</label><input id="c-nombre" type="text" autocomplete="name" data-dato="nombre"></div>
       <div class="field-row">
         <div class="field"><label for="c-ciudad">Ciudad o C.P. (para el envío)</label><input id="c-ciudad" type="text" autocomplete="postal-code" data-dato="ciudad"></div>
@@ -559,7 +564,7 @@
       </div>
       <div class="field"><label for="c-notas">Detalles del espacio (opcional)</label><textarea id="c-notas" rows="2" placeholder="Ej. muro de 3 m sobre la cabecera, luz natural" data-dato="notas"></textarea></div>
       <a class="btn btn--block" href="https://wa.me/5213334112709" target="_blank" rel="noopener noreferrer" data-cart-send><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg>Enviar cotización por WhatsApp</a>
-      <p class="cart__note">El mensaje incluye cada pieza con su referencia, medida, color y foto. No se cobra nada: te respondemos con precio, tiempo de elaboración y envío.</p>
+      <p class="cart__note">El mensaje incluye cada pieza con su referencia, medida, color, precio de catálogo y enlace a la foto. No se cobra nada en la página: te confirmamos precio final, tiempo de elaboración y envío.</p>
       <div class="cart__sent" data-cart-enviado hidden role="status"><b>¡Listo! Revisa WhatsApp</b><span>Tu cotización ya está escrita en el chat: solo toca «Enviar». ¿Ya la enviaste? Puedes vaciar tu lista.</span></div>
       <button type="button" class="cart__clear" data-cart-clear>Vaciar cotización</button>
     </div>

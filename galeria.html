@@ -203,6 +203,8 @@
     <div class="cart__body" data-cart-body></div>
     <div class="cart__foot" data-cart-foot hidden>
       <p class="cart__total"><span>Piezas</span><b data-cart-piezas>0</b></p>
+      <p class="cart__total cart__total--suma"><span>Total estimado <small>sin IVA</small></span><b data-cart-suma>$0</b></p>
+      <p class="cart__pend" data-cart-pend hidden></p>
       <div class="field"><label for="c-nombre">Tu nombre</label><input id="c-nombre" type="text" autocomplete="name" data-dato="nombre"></div>
       <div class="field-row">
         <div class="field"><label for="c-ciudad">Ciudad o C.P. (para el envío)</label><input id="c-ciudad" type="text" autocomplete="postal-code" data-dato="ciudad"></div>
@@ -210,7 +212,7 @@
       </div>
       <div class="field"><label for="c-notas">Detalles del espacio (opcional)</label><textarea id="c-notas" rows="2" placeholder="Ej. muro de 3 m sobre la cabecera, luz natural" data-dato="notas"></textarea></div>
       <a class="btn btn--block" href="https://wa.me/5213334112709" target="_blank" rel="noopener noreferrer" data-cart-send><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg>Enviar cotización por WhatsApp</a>
-      <p class="cart__note">El mensaje incluye cada pieza con su referencia, medida, color y foto. No se cobra nada: te respondemos con precio, tiempo de elaboración y envío.</p>
+      <p class="cart__note">El mensaje incluye cada pieza con su referencia, medida, color, precio de catálogo y enlace a la foto. No se cobra nada en la página: te confirmamos precio final, tiempo de elaboración y envío.</p>
       <div class="cart__sent" data-cart-enviado hidden role="status"><b>¡Listo! Revisa WhatsApp</b><span>Tu cotización ya está escrita en el chat: solo toca «Enviar». ¿Ya la enviaste? Puedes vaciar tu lista.</span></div>
       <button type="button" class="cart__clear" data-cart-clear>Vaciar cotización</button>
     </div>

@@ -12,7 +12,7 @@
   /* 00 ── CONFIGURACIÓN ───────────────────────────────────────── */
   var CONFIG = {
     whatsapp: '5213334112709',               // +52 1 33 3411 2709 (solo dígitos, con lada de país)
-    sitio: '',                               // PENDIENTE: dominio (ej. 'https://geniaestudio.mx'); con él, el mensaje enlaza a cada pieza en la página
+    sitio: 'https://gina-studio-ten.vercel.app',   // dominio publicado: el mensaje de WhatsApp enlaza a cada pieza (#pieza-id). Si cambia el dominio, cambiarlo aquí
     marca: 'Genia Estudio Artesanal',
     storage: 'genia-cotizacion-v1',          // clave de localStorage de la cotización
     carpetaFotos: 'assets/img/productos/'
@@ -31,6 +31,31 @@
   }
   function icono(id) { return '<svg class="icon" aria-hidden="true"><use href="#' + id + '"/></svg>'; }
   function dos(n) { return (n < 10 ? '0' : '') + n; }
+
+  /* Precios (catálogo 2025-2026, MXN sin IVA). Cada pieza trae «opciones» (medida o presentación con su precio)
+     o un «precioTexto» cuando el catálogo da un rango. «A la medida» siempre se cotiza aparte. */
+  var A_MEDIDA = 'A la medida';
+  function dinero(n) { return '$' + Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  function tieneOpciones(p) { return !!(p.opciones && p.opciones.length); }
+  function medidasDe(p) { return (tieneOpciones(p) ? p.opciones.map(function (o) { return o.etiqueta; }) : ['Como en la foto']).concat(A_MEDIDA); }
+  function precioDe(p, medida) {
+    var o = (p.opciones || []).filter(function (x) { return x.etiqueta === medida; })[0];
+    return o ? o.precio : null;
+  }
+  function textoPrecio(p) {                        // tarjeta y ficha antes de elegir: «Desde» cuando hay varios precios
+    if (tieneOpciones(p)) {
+      var ps = p.opciones.map(function (o) { return o.precio; }), min = Math.min.apply(null, ps);
+      return (ps.some(function (x) { return x !== min; }) ? 'Desde ' : '') + dinero(min) + ' MXN';
+    }
+    if (p.precioTexto) return /\d/.test(p.precioTexto) ? p.precioTexto + ' MXN' : p.precioTexto;
+    return 'Precio a cotizar';
+  }
+  function textoPrecioLinea(p, medida) {           // precio de la medida elegida (cotización y WhatsApp)
+    var n = precioDe(p, medida);
+    if (n != null) return dinero(n) + ' MXN';
+    if (medida === A_MEDIDA) return 'A cotizar';
+    return textoPrecio(p);
+  }
 
   var catalogo = (window.GENIA_PRODUCTOS || []).filter(function (p) { return !p.oculto; });
   var categorias = (window.GENIA_CATEGORIAS || []).filter(function (c) { return catalogo.some(function (p) { return p.categoria === c.id; }); });
@@ -62,11 +87,12 @@
     var zoom = !!(catPorId[p.categoria] || {}).zoom && (conAlt || clase === 'pd__media');
     var lupaAttr = zoom ? (conAlt ? ' data-lupa="cursor"' : ' data-lupa') : '';
     var lupaIco = zoom ? '<span class="media__lupa" aria-hidden="true">' + icono('i-lupa') + '</span>' : '';
-    var alt = conAlt && !zoom && p.fotos.length > 1 && !p.enPortada ? '<img class="media__alt" src="' + rutaFoto(p.fotos[1]) + '" alt="" loading="lazy" decoding="async">' : '';
+    var foco = function (k) { var v = (p.foco || [])[k]; return v ? ' style="object-position:' + esc(v) + '"' : ''; };   // encuadre cuando la pieza no está al centro
+    var alt = conAlt && !zoom && p.fotos.length > 1 && !p.enPortada ? '<img class="media__alt" src="' + rutaFoto(p.fotos[1]) + '" alt="" loading="lazy" decoding="async"' + foco(1) + '>' : '';
     var tag = conAlt && p.etiqueta ? '<span class="media__tag">' + esc(p.etiqueta) + '</span>' : '';
     var cuenta = conAlt && p.fotos.length > 1 && !p.enPortada ? '<span class="media__count" aria-hidden="true">' + p.fotos.length + ' fotos</span>' : '';
     return '<div class="media' + (clase ? ' ' + clase : '') + (zoom ? ' media--lupa' : '') + '"' + lupaAttr + ' data-foto="' + esc('Foto · ' + p.alt) + '"><img src="' + rutaFoto(f) +
-      '" alt="' + esc(i === 0 ? p.alt : p.nombre + ' · foto ' + (i + 1)) + '" width="900" height="1125" loading="lazy" decoding="async">' + alt + tag + cuenta + lupaIco + '</div>';
+      '" alt="' + esc(i === 0 ? p.alt : p.nombre + ' · foto ' + (i + 1)) + '" width="900" height="1125" loading="lazy" decoding="async"' + foco(i) + '>' + alt + tag + cuenta + lupaIco + '</div>';
   }
 
   /* 02 ── LOADER ──────────────────────────────────────────────────
@@ -156,17 +182,32 @@
   var cont = $('[data-catalogo]'), tabs = $('[data-cat-nav]'), catActual = null;
   var TODO = { id: 'todo', nombre: 'Toda la colección',
     intro: 'Las ' + catalogo.length + ' piezas de nuestras ' + categorias.length + ' líneas de arte textil, hechas a mano en Guadalajara.' };
+  /* Tarjeta: foto, nombre, medidas y precio de catálogo. Si la pieza tiene varias medidas o presentaciones,
+     el botón abre la ficha para elegir (así nunca se agrega una medida que el cliente no escogió). */
   function tarjeta(p, i, conApartado) {
-    var medida = (p.ficha || []).filter(function (f) { return f[0] === 'Medida'; })[0];
-    var meta = (conApartado ? esc((catPorId[p.categoria] || {}).nombre || '') + ' · ' : '') + (medida ? esc(medida[1]) + ' · ' : '') + 'Precio a cotizar';
+    var meta = [conApartado ? (catPorId[p.categoria] || {}).nombre : '', p.resumen].filter(Boolean).map(esc).join(' · ');
+    var elegir = tieneOpciones(p) && p.opciones.length > 1;
     return '<article class="card reveal" style="--d:' + ((i % 3) * 0.08).toFixed(2) + 's">' +
-      '<button type="button" class="card__open" data-open="' + esc(p.id) + '" aria-label="Ver ' + esc(p.nombre) + '">' +
+      '<button type="button" class="card__open" data-open="' + esc(p.id) + '" aria-label="Ver ' + esc(p.nombre) + ' · ' + esc(textoPrecio(p)) + '">' +
         fotoProducto(p, 0, true) +
         '<span class="card__name">' + esc(p.nombre) + '</span>' +
-        '<span class="card__meta">' + meta + '</span>' +
+        (meta ? '<span class="card__meta">' + meta + '</span>' : '') +
+        '<span class="card__precio">' + esc(textoPrecio(p)) + '</span>' +
       '</button>' +
-      '<button type="button" class="btn btn--ghost card__add" data-add="' + esc(p.id) + '">' + icono('i-plus') + 'Agregar a mi cotización</button>' +
+      (elegir
+        ? '<button type="button" class="btn btn--ghost card__add" data-open="' + esc(p.id) + '">' + icono('i-plus') + 'Elegir medida y agregar</button>'
+        : '<button type="button" class="btn btn--ghost card__add" data-add="' + esc(p.id) + '">' + icono('i-plus') + 'Agregar a mi cotización</button>') +
     '</article>';
+  }
+  /* Rejilla de un apartado: un subtítulo cada vez que empieza un grupo (Tapices, Acentos decorativos, Colgantes…) */
+  function rejilla(items, todo) {
+    var previo = null, n = 0;
+    return items.map(function (p) {
+      var cab = '';
+      if (!todo && p.grupo && p.grupo !== previo) { cab = '<h4 class="grupo reveal">' + esc(p.grupo) + '</h4>'; n = 0; }
+      previo = p.grupo;
+      return cab + tarjeta(p, n++, todo);
+    }).join('');
   }
   function idDesdeHash() {
     if (location.hash.indexOf('#cat-') !== 0) return null;
@@ -206,7 +247,7 @@
     });
     cont.addEventListener('click', function (e) {
       var add = e.target.closest('[data-add]');
-      if (add) { var p = porId[add.getAttribute('data-add')]; if (p) { agregar({ p: p, medida: OPC.medida[0], color: OPC.color[0], qty: 1 }); aviso('Agregado a tu cotización · ' + p.ref); } return; }
+      if (add) { var p = porId[add.getAttribute('data-add')]; if (p) { agregar({ p: p, medida: medidasDe(p)[0], color: OPC.color[0], qty: 1 }); aviso('Agregado a tu cotización · ' + p.ref); } return; }
       var open = e.target.closest('[data-open]');
       if (open) abrirFicha(open.getAttribute('data-open'));
     });
@@ -232,9 +273,10 @@
     var contenido =
       '<header class="apartado__head' + (todo ? ' apartado__head--todo' : '') + ' reveal">' +
         (todo ? '' : '<span class="apartado__n">' + dos(categorias.indexOf(c) + 1) + '</span>') +
-        '<div><h3 class="apartado__t">' + esc(c.nombre) + '</h3><p class="apartado__intro">' + esc(c.intro) + '</p></div>' +
+        '<div><h3 class="apartado__t">' + esc(c.nombre) + '</h3><p class="apartado__intro">' + esc(c.intro) + '</p>' +
+        '<p class="apartado__iva">Precios en pesos mexicanos, sin IVA · Personalizables en medida, color y diseño</p></div>' +
         '<span class="apartado__count">' + items.length + (items.length === 1 ? ' pieza' : ' piezas') + '</span></header>' +
-      '<div class="grid">' + items.map(function (p, i) { return tarjeta(p, i, todo); }).join('') + '</div>';
+      '<div class="grid">' + rejilla(items, todo) + '</div>';
     function pintar() { cont.innerHTML = contenido; revisarFotos(cont); lupa(cont); textos(cont); }
     if (inicial) { pintar(); return; }                                            // el loader revela la primera vez
     // Si la barra de pestañas está fija y el panel quedó arriba, regresa al inicio del panel
@@ -253,9 +295,10 @@
   }
 
   /* 06 ── FICHA DE PRODUCTO ─────────────────────────────────────
-     Si el cliente elige "A la medida" o color "Personalizado", aparece un campo para escribir QUÉ medida o QUÉ colores:
-     ese dato viaja a la cotización y al mensaje de WhatsApp. */
-  var OPC = { medida: ['Como en la foto', 'A la medida'], color: ['Como en la foto', 'Personalizado'] };
+     Medida: las opciones del catálogo, cada una con su precio, y al final «A la medida» (se cotiza).
+     El precio grande cambia con la medida elegida. Si el cliente elige «A la medida» o color «Personalizado»,
+     aparece un campo para escribir QUÉ medida o QUÉ colores: ese dato viaja a la cotización y al mensaje de WhatsApp. */
+  var OPC = { color: ['Como en la foto', 'Personalizado'] };
   var pd = $('#pd'), actual = null, sel = {};
   /* Referencia de cada pieza: GEN-<apartado>-<n> (p. ej. GEN-3D-02, GEN-LA-01). Se puede fijar a mano con "ref" en productos.js */
   var PREFIJO = { 'arte-3d': '3D', 'tejido-intuitivo': 'TI', lineal: 'LI', 'decoracion-pared': 'DP', 'gran-formato': 'GF', lamparas: 'LA' };
@@ -265,10 +308,22 @@
     });
   });
   function enlacePieza(p) { return CONFIG.sitio ? CONFIG.sitio.replace(/\/$/, '') + '/#pieza-' + p.id : (p.ig && p.ig.url) || ''; }
-  function opciones(nombre, valores, elegido) {
+  function opciones(nombre, valores, elegido, precio) {
     return valores.map(function (v) {
-      return '<label><input type="radio" name="' + nombre + '" value="' + esc(v) + '"' + (v === elegido ? ' checked' : '') + '><span>' + esc(v) + '</span></label>';
+      var extra = precio ? precio(v) : '';
+      return '<label><input type="radio" name="' + nombre + '" value="' + esc(v) + '"' + (v === elegido ? ' checked' : '') + '><span>' + esc(v) +
+        (extra ? '<em>' + esc(extra) + '</em>' : '') + '</span></label>';
     }).join('');
+  }
+  function precioOpcion(v) {
+    if (v === A_MEDIDA) return 'Se cotiza';
+    var n = precioDe(actual, v); return n != null ? dinero(n) : '';
+  }
+  function pintarPrecio() {
+    var aMedida = sel.medida === A_MEDIDA;
+    $('[data-pd-precio]', pd).textContent = textoPrecioLinea(actual, sel.medida);
+    $('[data-pd-precio-nota]', pd).textContent = aMedida ? 'Te cotizamos la medida que necesites, sin compromiso'
+      : 'Precio de catálogo, sin IVA' + (actual.nota ? ' · ' + actual.nota : '');
   }
   function verFoto(i) {
     var m = $('[data-pd-media]', pd);
@@ -278,12 +333,12 @@
     revisarFotos(pd);
   }
   function detallesVisibles() {
-    $('[data-det-medida]', pd).hidden = sel.medida !== OPC.medida[1];
+    $('[data-det-medida]', pd).hidden = sel.medida !== A_MEDIDA;
     $('[data-det-color]', pd).hidden = sel.color !== OPC.color[1];
   }
   function abrirFicha(id) {
     var p = porId[id]; if (!p || !pd) return;
-    actual = p; sel = { medida: OPC.medida[0], color: OPC.color[0], medidaDet: '', colorDet: '', qty: 1 };
+    actual = p; sel = { medida: medidasDe(p)[0], color: OPC.color[0], medidaDet: '', colorDet: '', qty: 1 };
     $('[data-pd-cat]', pd).textContent = (catPorId[p.categoria] || {}).nombre || '';
     $('[data-pd-ref]', pd).textContent = 'Ref. ' + p.ref;
     $('[data-pd-name]', pd).textContent = p.nombre;
@@ -294,20 +349,21 @@
     $('[data-pd-thumbs]', pd).innerHTML = p.fotos.length > 1 ? p.fotos.map(function (f, i) {
       return '<button type="button" class="pd__thumb" data-pd-thumb="' + i + '" aria-label="Ver foto ' + (i + 1) + '" aria-current="' + (i === 0) + '"><img src="' + rutaFoto(f) + '" alt=""></button>';
     }).join('') : '';
-    $('[data-pd-medidas]', pd).innerHTML = opciones('medida', OPC.medida, sel.medida);
+    $('[data-pd-medida-leg]', pd).textContent = tieneOpciones(p) ? (p.opciones.length > 1 ? 'Elige la medida' : 'Medida') : 'Medida';
+    $('[data-pd-medidas]', pd).innerHTML = opciones('medida', medidasDe(p), sel.medida, precioOpcion);
     $('[data-pd-colores]', pd).innerHTML = opciones('color', OPC.color, sel.color);
     $('[data-pd-medida-det]', pd).value = ''; $('[data-pd-color-det]', pd).value = '';
     $('[data-pd-qty]', pd).textContent = '1';
     var ig = $('[data-pd-ig]', pd);
     if (p.ig && p.ig.url) { ig.hidden = false; ig.href = p.ig.url; ig.querySelector('span').textContent = 'Ver publicación en Instagram · @' + p.ig.cuenta; } else ig.hidden = true;
-    detallesVisibles(); verFoto(0); actualizarEnlaceFicha();
+    detallesVisibles(); pintarPrecio(); verFoto(0); actualizarEnlaceFicha();
     abrirDialogo(pd);
   }
   function lineaFicha() { return { p: actual, medida: sel.medida, color: sel.color, medidaDet: sel.medidaDet, colorDet: sel.colorDet, qty: sel.qty }; }
   function actualizarEnlaceFicha() { $('[data-pd-wa]', pd).href = waLink(mensaje([lineaFicha()], datosCliente())); }
   if (pd) {
     pd.addEventListener('change', function (e) {
-      if (e.target.name === 'medida') { sel.medida = e.target.value; detallesVisibles(); if (sel.medida === OPC.medida[1]) $('[data-pd-medida-det]', pd).focus(); }
+      if (e.target.name === 'medida') { sel.medida = e.target.value; detallesVisibles(); pintarPrecio(); if (sel.medida === A_MEDIDA) $('[data-pd-medida-det]', pd).focus(); }
       if (e.target.name === 'color') { sel.color = e.target.value; detallesVisibles(); if (sel.color === OPC.color[1]) $('[data-pd-color-det]', pd).focus(); }
       actualizarEnlaceFicha();
     });
@@ -335,6 +391,9 @@
   function cargar() {
     try { pedido = JSON.parse(localStorage.getItem(CONFIG.storage) || '[]'); } catch (e) { pedido = []; }
     pedido = pedido.filter(function (l) { return porId[l.id]; });                 // descarta piezas que ya no existen
+    pedido.forEach(function (l) {                                                 // y medidas que ya no están en el catálogo
+      var m = medidasDe(porId[l.id]); if (m.indexOf(l.medida) < 0) { l.medida = m[0]; l.k = clave(l); }
+    });
     try {
       var d = JSON.parse(localStorage.getItem(KEY_DATOS) || '{}');
       $$('[data-dato]').forEach(function (el) { if (d[el.getAttribute('data-dato')]) el.value = d[el.getAttribute('data-dato')]; });
@@ -353,9 +412,24 @@
     if (l) l.qty = Math.min(20, l.qty + nueva.qty); else pedido.push(nueva);
     guardar(); pintarPedido(true);
   }
-  function textoMedida(l) { return l.medida === OPC.medida[1] ? 'A la medida' + (l.medidaDet ? ' — ' + l.medidaDet : ' (por definir)') : 'Como en la foto'; }
+  function textoMedida(l) { return l.medida === A_MEDIDA ? 'A la medida' + (l.medidaDet ? ' — ' + l.medidaDet : ' (por definir)') : l.medida; }
   function textoColor(l) { return l.color === OPC.color[1] ? 'Personalizado' + (l.colorDet ? ' — ' + l.colorDet : ' (por definir)') : 'Como en la foto'; }
   function lineas() { return pedido.map(function (l) { return { p: porId[l.id], medida: l.medida, color: l.color, medidaDet: l.medidaDet, colorDet: l.colorDet, qty: l.qty }; }); }
+  /* Total estimado: suma lo que tiene precio de catálogo; lo que es a la medida o tiene precio en rango queda «a cotizar» */
+  function totales(items) {
+    var r = { piezas: 0, suma: 0, pendientes: 0 };
+    items.forEach(function (it) {
+      var n = precioDe(it.p, it.medida); r.piezas += it.qty;
+      if (n != null) r.suma += n * it.qty; else r.pendientes += it.qty;
+    });
+    return r;
+  }
+  function textoPrecioCant(it) {
+    var n = precioDe(it.p, it.medida);
+    var txt = n != null && it.qty > 1 ? dinero(n) + ' c/u · ' + dinero(n * it.qty) + ' MXN' : textoPrecioLinea(it.p, it.medida);
+    if (n != null && it.p.volumen && it.qty >= it.p.volumen) txt += ' · desde ' + it.p.volumen + ' piezas el precio baja';   // tubos: precio por volumen
+    return txt;
+  }
 
   function pintarPedido(rebote) {
     var n = pedido.reduce(function (s, l) { return s + l.qty; }, 0);
@@ -365,7 +439,7 @@
     var cuerpo = $('[data-cart-body]'), pie = $('[data-cart-foot]');
     $('[data-cart-enviado]').hidden = true;
     if (!pedido.length) {
-      cuerpo.innerHTML = '<div class="cart__empty"><p>Tu cotización está vacía.<br>Agrega piezas desde la colección y recibe tu precio por WhatsApp.</p><button type="button" class="btn btn--ghost" data-close-go="#coleccion">Ver colección</button></div>';
+      cuerpo.innerHTML = '<div class="cart__empty"><p>Tu cotización está vacía.<br>Agrega piezas desde la colección y envíala por WhatsApp para confirmar precio y entrega.</p><button type="button" class="btn btn--ghost" data-close-go="#coleccion">Ver colección</button></div>';
       pie.hidden = true; return;
     }
     cuerpo.innerHTML = pedido.map(function (l) {
@@ -373,11 +447,17 @@
       return '<div class="line" data-k="' + esc(l.k) + '">' + fotoProducto(p, 0, false).replace('loading="lazy"', '') +
         '<div><p class="line__ref">Ref. ' + esc(p.ref) + '</p><p class="line__name">' + esc(p.nombre) + '</p>' +
         '<p class="line__meta">Medida: ' + esc(textoMedida(l)) + '<br>Color: ' + esc(textoColor(l)) + '</p>' +
+        '<p class="line__precio">' + esc(textoPrecioCant({ p: p, medida: l.medida, qty: l.qty })) + '</p>' +
         '<div class="line__row"><div class="qty"><button type="button" data-dec aria-label="Menos">' + icono('i-minus') + '</button><output>' + l.qty + '</output><button type="button" data-inc aria-label="Más">' + icono('i-plus') + '</button></div>' +
         '<button type="button" class="line__rm" data-rm>Quitar</button></div></div></div>';
     }).join('');
     revisarFotos(cuerpo);
     $('[data-cart-piezas]').textContent = n;
+    var tt = totales(lineas());
+    $('[data-cart-suma]').textContent = tt.suma ? dinero(tt.suma) : 'A cotizar';
+    var pend = $('[data-cart-pend]');
+    pend.hidden = !(tt.pendientes && tt.suma);
+    pend.textContent = '+ ' + tt.pendientes + (tt.pendientes === 1 ? ' pieza a cotizar' : ' piezas a cotizar') + ' (a la medida o con precio según medida)';
     pie.hidden = false; actualizarEnvio();
   }
   function actualizarEnvio() { $('[data-cart-send]').href = waLink(mensaje(lineas(), datosCliente())); }
@@ -454,12 +534,15 @@
         'Ref. ' + it.p.ref + ' · Cantidad: ' + it.qty + '\n' +
         'Medida: ' + textoMedida(it) + '\n' +
         'Color: ' + textoColor(it) + '\n' +
-        (link ? 'Foto: ' + link + '\n' : '');
+        'Precio: ' + textoPrecioCant(it) + '\n' +
+        (link ? 'Ver pieza: ' + link + '\n' : '');
     });
+    var tt = totales(items);
     if (items.length > 1 || total > 1) t += '\n*Total: ' + total + (total === 1 ? ' pieza' : ' piezas') + '*\n';
+    if (tt.suma) t += '*Total estimado: ' + dinero(tt.suma) + ' MXN (precios sin IVA)*' + (tt.pendientes ? '\n+ ' + tt.pendientes + (tt.pendientes === 1 ? ' pieza' : ' piezas') + ' a cotizar' : '') + '\n';
     var datos = [['Nombre', d.nombre], ['Ciudad / C.P.', d.ciudad], ['Tipo de espacio', d.espacio], ['Detalles', d.notas]].filter(function (x) { return x[1]; });
     if (datos.length) t += '\n*Mis datos*\n' + datos.map(function (x) { return x[0] + ': ' + x[1]; }).join('\n') + '\n';
-    return t + '\n¿Me comparten precio, tiempo de elaboración y costo de envío? Gracias.';
+    return t + '\n¿Me confirman el precio final, el tiempo de elaboración y el costo de envío? Gracias.';
   }
   var MENSAJES = {
     general: 'Hola, ' + CONFIG.marca + '. Me interesan sus piezas de arte textil. ¿Me pueden dar información y cotización?',
