@@ -45,7 +45,7 @@ window.GENIA_CATEGORIAS = [
   { id: 'lineal', nombre: 'Arte textil lineal',
     intro: 'Hilos y fibras tendidos en líneas paralelas que dibujan ritmos y geometrías. Orden, calma y un movimiento sutil sobre el muro.' },
   { id: 'decoracion-pared', nombre: 'Decoración de pared',
-    intro: 'Tapices de macramé y de embarrilado, tubos de fibra y acentos decorativos para vestir tu muro: sobre la cabecera, el sofá, el recibidor o el pasillo.' },
+    intro: 'Tapices de macramé y de embarrilado, tubos de fibra y acentos decorativos para vestir tu muro (sobre la cabecera, el sofá, el recibidor o el pasillo) y tus mesas y consolas.' },
   { id: 'gran-formato', nombre: 'Piezas a gran formato',
     intro: 'Nudos e instalaciones monumentales, elaborados al menos entre dos personas y con varios kilos de hilo. El tamaño se define según el espacio donde se instalan.' },
   { id: 'lamparas', nombre: 'Lámparas',
@@ -325,7 +325,7 @@ window.GENIA_PRODUCTOS = [
     descripcion: 'Bases y pantallas forradas a mano con yute y cuerda, en distintas siluetas: de mesa y de piso.',
     precioTexto: '$1,200 – $2,500', desde: 1200,
     nota: 'El precio depende del modelo y la medida.',
-    fotos: ['lamparas-mesa-piso-1.jpg', 'lamparas-mesa-piso-2.jpg', 'lamparas-mesa-piso-3.jpg', 'lamparas-mesa-piso-4.jpg', 'lamparas-mesa-piso-5.jpg'],
+    fotos: ['lamparas-mesa-piso-1.jpg', 'lamparas-mesa-piso-2.jpg', 'lamparas-mesa-piso-3.jpg', 'lamparas-mesa-piso-4.jpg'],   // la 5.ª foto del PDF (pantalla doble colgada de un árbol) es colgante, no de mesa ni de piso: se retiró
     alt: 'Lámpara de mesa con base de yute tejido y pantalla blanca sobre un mueble de madera' },
 
   { id: 'lamparas-pared', categoria: 'lamparas', grupo: 'De pared', nombre: 'Lámparas de pared',
