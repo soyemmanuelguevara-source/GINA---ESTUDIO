@@ -1,4 +1,4 @@
-# Genia Estudio Artesanal · tienda-landing
+# Genia Deco Studio · tienda-landing
 
 Sitio estático (HTML + CSS + JS, sin dependencias). La compra se cierra por WhatsApp: no hay pasarela de pago.
 
@@ -19,7 +19,7 @@ _referencia/          plantilla base original (no se publica)
 
 ## Cómo editar
 
-- **Productos, precios y apartados:** solo `js/productos.js`. Fuente: «Catálogo Genia deco 25-26.pdf» (catálogo oficial 2025-2026). Precios en MXN sin IVA: cada pieza trae sus medidas con precio (`opciones`) o un rango (`precioTexto`); en la ficha se elige la medida, la cotización suma un total estimado y lo «a la medida» queda por cotizar por WhatsApp. Fotos en `assets/img/productos/<id>-N.jpg`.
+- **Productos, precios y apartados:** solo `js/productos.js`. Fuente: «Catálogo Genia deco 25-26.pdf» (catálogo oficial 2025-2026). Precios en MXN **con IVA incluido** (21-dic-2026: precio del catálogo × 1.16, redondeado hacia arriba a la centena; un precio nuevo se escribe ya con IVA): cada pieza trae sus medidas con precio (`opciones`) o un rango (`precioTexto`); en la ficha se elige la medida, la cotización suma un total estimado y lo «a la medida» queda por cotizar por WhatsApp. Fotos en `assets/img/productos/<id>-N.jpg`.
   Los 20 productos salen de las 24 publicaciones públicas más recientes de @geniadecoraciontextil y @geniastudio
   (textos originales en `_referencia/instagram-publicaciones.json`). Ninguna foto se repite en la página.
 - **Fotos:** salen de las publicaciones públicas de Instagram (versión embed, 1080–1440 px), optimizadas a ≤1100 px.

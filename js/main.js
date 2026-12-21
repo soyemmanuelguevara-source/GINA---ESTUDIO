@@ -3,7 +3,7 @@
    Sin dependencias. Secciones:
      00 Configuración   01 Utilidades      02 Loader          03 Header y menú
      04 Reveal / scroll 05 Catálogo        06 Ficha producto  07 Cotización (carrito)
-     08 WhatsApp        09 Arranque        10 Firma del pie   11 Lupa (El estudio)
+     08 WhatsApp        09 Arranque        10 (libre)         11 Lupa
    El catálogo vive en js/productos.js (window.GENIA_PRODUCTOS).
    ══════════════════════════════════════════════════════════════ */
 (function () {
@@ -13,7 +13,7 @@
   var CONFIG = {
     whatsapp: '5213334112709',               // +52 1 33 3411 2709 (solo dígitos, con lada de país)
     sitio: 'https://gina-studio-ten.vercel.app',   // dominio publicado: el mensaje de WhatsApp enlaza a cada pieza (#pieza-id). Si cambia el dominio, cambiarlo aquí
-    marca: 'Genia Estudio Artesanal',
+    marca: 'Genia Deco Studio',              // nombre del logo original y de su WhatsApp Business (saludo del mensaje)
     storage: 'genia-cotizacion-v1',          // clave de localStorage de la cotización
     carpetaFotos: 'assets/img/productos/'
   };
@@ -32,21 +32,24 @@
   function icono(id) { return '<svg class="icon" aria-hidden="true"><use href="#' + id + '"/></svg>'; }
   function dos(n) { return (n < 10 ? '0' : '') + n; }
 
-  /* Precios (catálogo 2025-2026, MXN sin IVA). Cada pieza trae «opciones» (medida o presentación con su precio)
-     o un «precioTexto» cuando el catálogo da un rango. «A la medida» siempre se cotiza aparte. */
+  /* Precios (catálogo 2025-2026, MXN con IVA incluido y redondeados: ver js/productos.js). Cada pieza trae «opciones»
+     (medida o presentación con su precio) o un «precioTexto» cuando el catálogo da un rango. «A la medida» siempre se cotiza aparte.
+     Sin la palabra «Desde» (pedido de la clienta, 21-dic): la tarjeta muestra la medida más económica CON su precio y debajo
+     «Cotiza en otra medida, más grande o más pequeña». */
   var A_MEDIDA = 'A la medida';
   function dinero(n) { return '$' + Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
   function tieneOpciones(p) { return !!(p.opciones && p.opciones.length); }
   function medidasDe(p) { return (tieneOpciones(p) ? p.opciones.map(function (o) { return o.etiqueta; }) : ['Como en la foto']).concat(A_MEDIDA); }
+  function medidaInicial(p) { return tieneOpciones(p) ? opcionBase(p).etiqueta : medidasDe(p)[0]; }
   function precioDe(p, medida) {
     var o = (p.opciones || []).filter(function (x) { return x.etiqueta === medida; })[0];
     return o ? o.precio : null;
   }
-  function textoPrecio(p) {                        // tarjeta y ficha antes de elegir: «Desde» cuando hay varios precios
-    if (tieneOpciones(p)) {
-      var ps = p.opciones.map(function (o) { return o.precio; }), min = Math.min.apply(null, ps);
-      return (ps.some(function (x) { return x !== min; }) ? 'Desde ' : '') + dinero(min) + ' MXN';
-    }
+  function opcionBase(p) {                         // la opción más económica: la que muestra la tarjeta y la que abre elegida la ficha
+    return p.opciones.reduce(function (a, o) { return o.precio < a.precio ? o : a; });
+  }
+  function textoPrecio(p) {                        // precio de la tarjeta (sin «Desde»)
+    if (tieneOpciones(p)) return dinero(opcionBase(p).precio) + ' MXN';
     if (p.precioTexto) return /\d/.test(p.precioTexto) ? p.precioTexto + ' MXN' : p.precioTexto;
     return 'Precio a cotizar';
   }
@@ -67,7 +70,7 @@
   function vacio(img) {
     var m = img.closest('.media');
     if (!m) return;
-    if (img.classList.contains('media__alt')) { img.remove(); return; }
+    if (img.classList.contains('media__fondo')) { img.remove(); return; }
     m.classList.add('is-empty'); img.remove();
   }
   document.addEventListener('error', function (e) {
@@ -79,20 +82,23 @@
     });
   }
   function rutaFoto(f) { return CONFIG.carpetaFotos + f; }
-  /* Foto de producto: n = índice de la foto; con "conAlt" (tarjeta) se agrega la 2.ª foto para el cambio al pasar el cursor.
-     Apartados con zoom: true (productos.js): lupa en la tarjeta (solo cursor: un toque abre la ficha) y en la ficha
-     (cursor y toque); en esas tarjetas la lupa sustituye al cambio de foto. Ver · 11. */
+  /* Foto de producto: n = índice de la foto.
+     Tarjeta (conAlt): la foto se ve COMPLETA (pieza y espacio, sin recortar: pedido de la clienta, 21-dic) sobre un fondo
+     difuminado de la misma foto que llena el recuadro; al pasar el cursor aparece «Ver fotos y medidas» (un clic en la foto
+     abre la ficha). Sin lupa automática en las tarjetas.
+     Ficha (pd__media): foto completa y lupa OPCIONAL: el cliente la activa con un clic o un toque (data-lupa="clic"). Ver · 11. */
   function fotoProducto(p, n, conAlt, clase) {
     var i = n || 0, f = p.fotos[i];
-    var zoom = !!(catPorId[p.categoria] || {}).zoom && (conAlt || clase === 'pd__media');
-    var lupaAttr = zoom ? (conAlt ? ' data-lupa="cursor"' : ' data-lupa') : '';
-    var lupaIco = zoom ? '<span class="media__lupa" aria-hidden="true">' + icono('i-lupa') + '</span>' : '';
-    var foco = function (k) { var v = (p.foco || [])[k]; return v ? ' style="object-position:' + esc(v) + '"' : ''; };   // encuadre cuando la pieza no está al centro
-    var alt = conAlt && !zoom && p.fotos.length > 1 && !p.enPortada ? '<img class="media__alt" src="' + rutaFoto(p.fotos[1]) + '" alt="" loading="lazy" decoding="async"' + foco(1) + '>' : '';
+    var ficha = clase === 'pd__media', completa = conAlt || ficha;
+    var lupaAttr = ficha ? ' data-lupa="clic"' : '';
+    var lupaIco = ficha ? '<span class="media__lupa media__lupa--txt" aria-hidden="true">' + icono('i-lupa') + '<span class="lupa__on">Acercar</span><span class="lupa__off">Alejar</span></span>' : '';
+    var foco = function (k) { var v = (p.foco || [])[k]; return v && !completa ? ' style="object-position:' + esc(v) + '"' : ''; };   // encuadre solo donde la foto se recorta
+    var fondo = completa ? '<img class="media__fondo" src="' + rutaFoto(f) + '" alt="" aria-hidden="true" loading="lazy" decoding="async">' : '';
     var tag = conAlt && p.etiqueta ? '<span class="media__tag">' + esc(p.etiqueta) + '</span>' : '';
-    var cuenta = conAlt && p.fotos.length > 1 && !p.enPortada ? '<span class="media__count" aria-hidden="true">' + p.fotos.length + ' fotos</span>' : '';
-    return '<div class="media' + (clase ? ' ' + clase : '') + (zoom ? ' media--lupa' : '') + '"' + lupaAttr + ' data-foto="' + esc('Foto · ' + p.alt) + '"><img src="' + rutaFoto(f) +
-      '" alt="' + esc(i === 0 ? p.alt : p.nombre + ' · foto ' + (i + 1)) + '" width="900" height="1125" loading="lazy" decoding="async"' + foco(i) + '>' + alt + tag + cuenta + lupaIco + '</div>';
+    var cuenta = conAlt && p.fotos.length > 1 ? '<span class="media__count" aria-hidden="true">' + p.fotos.length + ' fotos</span>' : '';
+    var ver = conAlt ? '<span class="media__ver" aria-hidden="true">' + (p.fotos.length > 1 ? 'Ver fotos y medidas' : 'Ver medidas y detalles') + '</span>' : '';
+    return '<div class="media' + (clase ? ' ' + clase : '') + (completa ? ' media--completa' : '') + (ficha ? ' media--lupa' : '') + '"' + lupaAttr + ' data-foto="' + esc('Foto · ' + p.alt) + '">' + fondo + '<img src="' + rutaFoto(f) +
+      '" alt="' + esc(i === 0 ? p.alt : p.nombre + ' · foto ' + (i + 1)) + '" width="900" height="1125" loading="lazy" decoding="async"' + foco(i) + '>' + tag + cuenta + ver + lupaIco + '</div>';
   }
 
   /* 02 ── LOADER ──────────────────────────────────────────────────
@@ -192,22 +198,24 @@
         fotoProducto(p, 0, true) +
         '<span class="card__name">' + esc(p.nombre) + '</span>' +
         (meta ? '<span class="card__meta">' + meta + '</span>' : '') +
-        '<span class="card__precio">' + esc(textoPrecio(p)) + '</span>' +
+        precioTarjeta(p) +
       '</button>' +
       (elegir
         ? '<button type="button" class="btn btn--ghost card__add" data-open="' + esc(p.id) + '">' + icono('i-plus') + 'Elegir medida y agregar</button>'
         : '<button type="button" class="btn btn--ghost card__add" data-add="' + esc(p.id) + '">' + icono('i-plus') + 'Agregar a mi cotización</button>') +
     '</article>';
   }
-  /* Rejilla de un apartado: un subtítulo cada vez que empieza un grupo (Tapices, Acentos decorativos, Colgantes…) */
-  function rejilla(items, todo) {
-    var previo = null, n = 0;
-    return items.map(function (p) {
-      var cab = '';
-      if (!todo && p.grupo && p.grupo !== previo) { cab = '<h4 class="grupo reveal">' + esc(p.grupo) + '</h4>'; n = 0; }
-      previo = p.grupo;
-      return cab + tarjeta(p, n++, todo);
-    }).join('');
+  /* Precio de la tarjeta: monto + la medida a la que corresponde, y debajo la invitación a cotizar otra medida */
+  function precioTarjeta(p) {
+    var o = tieneOpciones(p) ? opcionBase(p) : null;
+    var medida = o && p.opciones.length > 1 ? '<small>' + esc(o.etiqueta) + '</small>' : '';   // con una sola medida, el resumen ya la dice
+    var cotiza = tieneOpciones(p) || /\d/.test(p.precioTexto || '') ? '<span class="card__cotiza">Cotiza en otra medida, más grande o más pequeña</span>' : '';
+    return '<span class="card__precio"><b>' + esc(textoPrecio(p)) + '</b>' + medida + '</span>' + cotiza;
+  }
+  /* Rejilla de un apartado: todas las piezas seguidas, de 3 en 3 sin huecos (pedido de la clienta, 21-dic: antes los
+     subtítulos por grupo dejaban filas de 2 y de 1). El orden del catálogo se respeta. */
+  function rejilla(items, todo) {                   // en «Ver todo» cada tarjeta dice también su apartado
+    return items.map(function (p, n) { return tarjeta(p, n, todo); }).join('');
   }
   function idDesdeHash() {
     if (location.hash.indexOf('#cat-') !== 0) return null;
@@ -247,11 +255,13 @@
     });
     cont.addEventListener('click', function (e) {
       var add = e.target.closest('[data-add]');
-      if (add) { var p = porId[add.getAttribute('data-add')]; if (p) { agregar({ p: p, medida: medidasDe(p)[0], color: OPC.color[0], qty: 1 }); aviso('Agregado a tu cotización · ' + p.ref); } return; }
+      if (add) { var p = porId[add.getAttribute('data-add')]; if (p) { agregar({ p: p, medida: medidaInicial(p), color: OPC.color[0], qty: 1 }); aviso('Agregado a tu cotización · ' + p.ref); } return; }
       var open = e.target.closest('[data-open]');
       if (open) abrirFicha(open.getAttribute('data-open'));
     });
     window.addEventListener('hashchange', function () {
+      var pz = location.hash.match(/^#pieza-(.+)$/);                       // enlace a una pieza con la página ya abierta
+      if (pz && porId[pz[1]]) { abrirFicha(pz[1]); return; }
       var id = idDesdeHash(); if (!id) return;
       mostrar(id, false); $('#coleccion').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
     });
@@ -274,7 +284,7 @@
       '<header class="apartado__head' + (todo ? ' apartado__head--todo' : '') + ' reveal">' +
         (todo ? '' : '<span class="apartado__n">' + dos(categorias.indexOf(c) + 1) + '</span>') +
         '<div><h3 class="apartado__t">' + esc(c.nombre) + '</h3><p class="apartado__intro">' + esc(c.intro) + '</p>' +
-        '<p class="apartado__iva">Precios en pesos mexicanos, sin IVA · Personalizables en medida, color y diseño</p></div>' +
+        '<p class="apartado__iva">Precios en pesos mexicanos con IVA incluido · Personalizables en medida, color y diseño</p></div>' +
         '<span class="apartado__count">' + items.length + (items.length === 1 ? ' pieza' : ' piezas') + '</span></header>' +
       '<div class="grid">' + rejilla(items, todo) + '</div>';
     function pintar() { cont.innerHTML = contenido; revisarFotos(cont); lupa(cont); textos(cont); }
@@ -323,7 +333,7 @@
     var aMedida = sel.medida === A_MEDIDA;
     $('[data-pd-precio]', pd).textContent = textoPrecioLinea(actual, sel.medida);
     $('[data-pd-precio-nota]', pd).textContent = aMedida ? 'Te cotizamos la medida que necesites, sin compromiso'
-      : 'Precio de catálogo, sin IVA' + (actual.nota ? ' · ' + actual.nota : '');
+      : 'IVA incluido · Cotiza en otra medida, más grande o más pequeña' + (actual.nota ? ' · ' + actual.nota : '');
   }
   function verFoto(i) {
     var m = $('[data-pd-media]', pd);
@@ -338,7 +348,7 @@
   }
   function abrirFicha(id) {
     var p = porId[id]; if (!p || !pd) return;
-    actual = p; sel = { medida: medidasDe(p)[0], color: OPC.color[0], medidaDet: '', colorDet: '', qty: 1 };
+    actual = p; sel = { medida: medidaInicial(p), color: OPC.color[0], medidaDet: '', colorDet: '', qty: 1 };
     $('[data-pd-cat]', pd).textContent = (catPorId[p.categoria] || {}).nombre || '';
     $('[data-pd-ref]', pd).textContent = 'Ref. ' + p.ref;
     $('[data-pd-name]', pd).textContent = p.nombre;
@@ -539,54 +549,31 @@
     });
     var tt = totales(items);
     if (items.length > 1 || total > 1) t += '\n*Total: ' + total + (total === 1 ? ' pieza' : ' piezas') + '*\n';
-    if (tt.suma) t += '*Total estimado: ' + dinero(tt.suma) + ' MXN (precios sin IVA)*' + (tt.pendientes ? '\n+ ' + tt.pendientes + (tt.pendientes === 1 ? ' pieza' : ' piezas') + ' a cotizar' : '') + '\n';
+    if (tt.suma) t += '*Total estimado: ' + dinero(tt.suma) + ' MXN (IVA incluido)*' + (tt.pendientes ? '\n+ ' + tt.pendientes + (tt.pendientes === 1 ? ' pieza' : ' piezas') + ' a cotizar' : '') + '\n';
     var datos = [['Nombre', d.nombre], ['Ciudad / C.P.', d.ciudad], ['Tipo de espacio', d.espacio], ['Detalles', d.notas]].filter(function (x) { return x[1]; });
     if (datos.length) t += '\n*Mis datos*\n' + datos.map(function (x) { return x[0] + ': ' + x[1]; }).join('\n') + '\n';
     return t + '\n¿Me confirman el precio final, el tiempo de elaboración y el costo de envío? Gracias.';
   }
   var MENSAJES = {
     general: 'Hola, ' + CONFIG.marca + '. Me interesan sus piezas de arte textil. ¿Me pueden dar información y cotización?',
-    proyecto: 'Hola, ' + CONFIG.marca + '. Me interesa cotizar una pieza personalizada (medida, color o diseño) para mi espacio (hogar, hotel, oficina o proyecto). Les cuento:'
+    proyecto: 'Hola, ' + CONFIG.marca + '. Me interesa cotizar una pieza personalizada (medida, color o diseño) para mi espacio (hogar, hotel, oficina o proyecto). Les cuento:',
+    materiales: 'Hola, ' + CONFIG.marca + '. Me interesa adquirir materiales (hilos, fibras, cuerdas). ¿Qué tienen disponible y en qué precios?'
   };
   function enlacesWhatsApp() {
     $$('[data-wa]').forEach(function (a) { a.href = waLink(MENSAJES[a.getAttribute('data-wa')] || MENSAJES.general); });
   }
 
-  /* 10 ── FIRMA DEL PIE ──────────────────────────────────────────
-     El logo se escribe como una firma cada vez que se llega al final: cada trazo dura según su longitud
-     (velocidad de pluma constante) y empieza cuando termina el anterior; al final se pone el punto de la i. */
-  function firma() {
-    var svg = $('[data-firma]'); if (!svg) return;
-    if (reduce || !('IntersectionObserver' in window)) { svg.classList.add('is-escribiendo', 'is-escrita'); return; }
-    var trazos = $$('.firma__trazo', svg), t = 0, fin = 0, timer = 0;
-    trazos.forEach(function (tr, i) {
-      var largo = tr.getTotalLength ? tr.getTotalLength() : 300;
-      var vel = tr.classList.contains('firma__aro') ? 1700 : 1100;   // unidades por segundo (aro / trazos de la «g» y «enia»)
-      var dur = Math.max(0.28, largo / vel);
-      tr.style.setProperty('--dl', t.toFixed(2) + 's'); tr.style.setProperty('--t', dur.toFixed(2) + 's');
-      t += dur * (tr.classList.contains('firma__contorno') ? 0.82 : 0.7);     // leve encimado: la pluma no se detiene
-      fin = Math.max(fin, t + dur * 0.3);
-    });
-    new IntersectionObserver(function (items) {
-      items.forEach(function (it) {
-        clearTimeout(timer);
-        if (it.isIntersecting) {
-          svg.classList.add('is-escribiendo');
-          timer = setTimeout(function () { svg.classList.add('is-escrita'); }, fin * 1000);
-        } else if (it.boundingClientRect.top > 0) {                         // al salir por abajo se reinicia para volver a escribirse
-          svg.classList.remove('is-escribiendo', 'is-escrita');
-        }
-      });
-    }, { threshold: 0.35 }).observe(svg);
-  }
+  /* 10 ── (La firma «Genia» gigante del pie se retiró el 21-dic: ahora el pie lleva el símbolo de fondo, solo CSS) */
 
   /* 11 ── LUPA ───────────────────────────────────────────────────
-     En «El estudio» y en las fotos de los apartados con zoom: true (tarjetas y ficha del apartado Arte textil 3D).
+     En «El estudio», en «A la medida» y en la ficha de cada pieza (ahí solo si el cliente la activa, modo «clic»).
      Cada [data-lupa]: al pasar el cursor, la foto se acerca hacia el punto que señala (CSS .is-lupa escala la foto;
      JS mueve el origen del zoom, --ox/--oy, con un seguimiento suave). Con data-lupa="crece" (la insignia),
      además la insignia crece desde su esquina. Con data-lupa="cursor" (tarjetas) solo responde al cursor, porque
      un toque en la tarjeta abre la ficha, donde la lupa sí funciona con el dedo.
      Táctil: un toque acerca en ese punto · deslizar el dedo recorre la foto · otro toque (o salir de la pantalla) regresa.
+     Con data-lupa="clic" (ficha de producto, pedido de la clienta 21-dic: «que si desean hacer zoom pudieran elegirlo»)
+     NO se activa sola: un clic o un toque acerca, mover el cursor o el dedo recorre la foto, otro clic aleja.
      lupa(raiz) se puede llamar de nuevo tras dibujar fotos (catálogo, ficha): cada foto se conecta una sola vez. */
   function lupa(raiz) {
     $$('[data-lupa]', raiz).forEach(function (foto) {
@@ -608,10 +595,12 @@
       }
       function entrar(e) { activa = true; marca.classList.add('is-lupa'); apuntar(e); }
       function salir() { activa = false; marca.classList.remove('is-lupa'); gx = gy = 50; if (!raf) raf = requestAnimationFrame(cuadro); }
+      var clic = modo === 'clic';
       // Cursor
-      foto.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') entrar(e); });
+      foto.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse' && !clic) entrar(e); });
       foto.addEventListener('pointermove', function (e) { if (activa && (e.pointerType === 'mouse' || toque)) apuntar(e); });
-      foto.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') salir(); });
+      foto.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse' && activa) salir(); });
+      if (clic) foto.addEventListener('click', function (e) { if (activa) salir(); else entrar(e); });   // clic o toque: lo elige el cliente
       if (modo === 'cursor') return;
       // Táctil / lápiz
       foto.addEventListener('pointerdown', function (e) {
@@ -623,7 +612,7 @@
         if (e.pointerType === 'mouse' || !toque) return;
         var fijo = Math.abs(e.clientX - toque.x) + Math.abs(e.clientY - toque.y) < 10;
         toque = null;
-        if (fijo) { if (activa) salir(); else entrar(e); }
+        if (fijo && !clic) { if (activa) salir(); else entrar(e); }
       });
       foto.addEventListener('pointercancel', function () { toque = null; });
       // Si la foto sale de la pantalla con zoom táctil, regresa (no en la ficha: se redibuja al abrirla)
@@ -709,7 +698,6 @@
       }, 260);
     });
     $$('[data-year]').forEach(function (e) { e.textContent = new Date().getFullYear(); });
-    firma();
     lupa();
     // Solo un detalle abierto a la vez en las preguntas frecuentes
     var faq = $('[data-faq]');
