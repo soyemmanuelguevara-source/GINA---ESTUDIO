@@ -1203,6 +1203,37 @@ body { font-weight: 400; }
 .materiales__fotos .media--collage, .materiales__fotos .media--collage:first-child:nth-last-child(2n+3) { aspect-ratio: 1 / 1; }
 @supports not (aspect-ratio: 1 / 1) { .materiales__fotos .media--collage::before { padding-top: 100%; } }
 
+/* ══════════════════════════════════════════════════════════════
+   24 · TARJETAS CON VARIAS FOTOS: SE DESLIZAN EN EL MISMO RECUADRO (22-dic, «para deslizar y puedan ver ambas
+   en el mismo recuadro») · js/main.js sliderTarjeta(). Mismo recuadro cuadrado y foto completa que las demás tarjetas.
+   Dedo o trackpad: se desliza · Cursor: flechas a los lados · Puntos arriba a la derecha: cuál foto se ve.
+   ══════════════════════════════════════════════════════════════ */
+.slider { position: relative; aspect-ratio: 1; overflow: hidden; background: var(--beige); margin-bottom: 2px; }
+@supports not (aspect-ratio: 1 / 1) { .slider::before { content: ''; display: block; padding-top: 100%; } }
+.slider__track { position: absolute; inset: 0; display: flex; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scroll-behavior: smooth;
+  overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+.slider__track::-webkit-scrollbar { display: none; }
+.slider__slide { position: relative; flex: 0 0 100%; min-width: 100%; height: 100%; scroll-snap-align: start; scroll-snap-stop: always; cursor: pointer; }
+.slider__slide .media { position: absolute; inset: 0; }
+.slider:hover .slider__slide img:not(.media__fondo) { transform: scale(1.045); }
+.slider__btn { position: absolute; z-index: 3; top: 50%; width: 38px; height: 38px; margin-top: -19px; display: grid; place-items: center; border-radius: 50%;
+  background: rgba(244, 238, 229, .94); color: var(--ink); box-shadow: 0 10px 22px -10px rgba(17, 17, 17, .6); opacity: 0;
+  transition: opacity .35s var(--ease), background-color .25s var(--ease), color .25s var(--ease); }
+.slider__btn .icon { width: 16px; height: 16px; }
+.slider__btn--prev { left: 10px; }
+.slider__btn--prev .icon { transform: rotate(180deg); }
+.slider__btn--next { right: 10px; }
+.slider:hover .slider__btn, .slider__btn:focus-visible { opacity: 1; }
+.slider__btn:hover, .slider__btn:focus-visible { background: var(--ink); color: var(--bone); }
+@media (hover: none) { .slider__btn { display: none; } }          /* táctil: se desliza con el dedo */
+.slider__dots { position: absolute; z-index: 2; top: 12px; right: 12px; display: flex; align-items: center; gap: 6px; padding: 7px 9px; background: rgba(244, 238, 229, .92); pointer-events: none; }
+.slider__dots i { width: 6px; height: 6px; border-radius: 50%; background: rgba(17, 17, 17, .3); transition: background-color .3s var(--ease), transform .3s var(--ease); }
+.slider__dots i.is-on { background: var(--ink); transform: scale(1.2); }
+.slider .media__ver { pointer-events: none; }
+.slider:hover .media__ver { opacity: 1; transform: none; }
+@media (max-width: 560px) { .slider__dots { top: 8px; right: 8px; padding: 6px 7px; gap: 5px; } }
+@media (prefers-reduced-motion: reduce) { .slider__track { scroll-behavior: auto; } }
+
 /* Movimiento reducido: sin animaciones decorativas */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

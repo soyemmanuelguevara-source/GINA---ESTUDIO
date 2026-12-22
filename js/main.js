@@ -193,10 +193,11 @@
      el botón abre la ficha para elegir (así nunca se agrega una medida que el cliente no escogió). */
   function tarjeta(p, i, conApartado) {
     var meta = [conApartado ? (catPorId[p.categoria] || {}).nombre : '', p.resumen].filter(Boolean).map(esc).join(' · ');
-    var elegir = tieneOpciones(p) && p.opciones.length > 1;
+    var elegir = tieneOpciones(p) && p.opciones.length > 1, varias = p.fotos.length > 1;
     return '<article class="card reveal" style="--d:' + ((i % 3) * 0.08).toFixed(2) + 's">' +
+      (varias ? sliderTarjeta(p) : '') +
       '<button type="button" class="card__open" data-open="' + esc(p.id) + '" aria-label="Ver ' + esc(p.nombre) + ' · ' + esc(textoPrecio(p)) + '">' +
-        fotoProducto(p, 0, true) +
+        (varias ? '' : fotoProducto(p, 0, true)) +
         '<span class="card__name">' + esc(p.nombre) + '</span>' +
         (meta ? '<span class="card__meta">' + meta + '</span>' : '') +
         precioTarjeta(p) +
@@ -205,6 +206,48 @@
         ? '<button type="button" class="btn btn--ghost card__add" data-open="' + esc(p.id) + '">' + icono('i-plus') + 'Elegir medida y agregar</button>'
         : '<button type="button" class="btn btn--ghost card__add" data-add="' + esc(p.id) + '">' + icono('i-plus') + 'Agregar a mi cotización</button>') +
     '</article>';
+  }
+  /* Tarjeta con 2 o más fotos (pedido de la clienta, 22-dic: «para deslizar y puedan ver ambas en el mismo recuadro»):
+     las fotos se deslizan dentro del recuadro (dedo o trackpad; flechas al pasar el cursor) y los puntos marcan cuál se ve.
+     Va FUERA del botón de la tarjeta: dentro de un <button> Safari y Firefox no dejan deslizar ni caben las flechas.
+     Un clic o toque en la foto abre la ficha en esa misma foto. Estilos: styles.css · 24. */
+  function sliderTarjeta(p) {
+    var n = p.fotos.length, nom = esc(p.nombre);
+    var slides = p.fotos.map(function (f, i) {
+      var r = rutaFoto(f);
+      return '<div class="slider__slide" data-open="' + esc(p.id) + '" data-foto-i="' + i + '" role="group" aria-roledescription="foto" aria-label="Foto ' + (i + 1) + ' de ' + n + '">' +
+        '<div class="media media--completa" data-foto="' + esc('Foto · ' + p.alt) + '"><img class="media__fondo" src="' + r + '" alt="" aria-hidden="true" loading="lazy" decoding="async">' +
+        '<img src="' + r + '" alt="' + esc(i === 0 ? p.alt : p.nombre + ' · foto ' + (i + 1)) + '" width="900" height="900" loading="lazy" decoding="async"></div></div>';
+    }).join('');
+    var puntos = p.fotos.map(function (f, i) { return '<i' + (i === 0 ? ' class="is-on"' : '') + '></i>'; }).join('');
+    return '<div class="slider" data-slider role="region" aria-roledescription="carrusel" aria-label="Fotos de ' + nom + '">' +
+      '<div class="slider__track" data-slider-track>' + slides + '</div>' +
+      (p.etiqueta ? '<span class="media__tag">' + esc(p.etiqueta) + '</span>' : '') +
+      '<button type="button" class="slider__btn slider__btn--prev" data-slider-go="-1" aria-label="Foto anterior de ' + nom + '">' + icono('i-arrow') + '</button>' +
+      '<button type="button" class="slider__btn slider__btn--next" data-slider-go="1" aria-label="Foto siguiente de ' + nom + '">' + icono('i-arrow') + '</button>' +
+      '<span class="slider__dots" aria-hidden="true">' + puntos + '</span>' +
+      '<span class="media__ver" aria-hidden="true">Ver fotos y medidas</span></div>';
+  }
+  function indiceSlider(track) { return track.clientWidth ? Math.round(track.scrollLeft / track.clientWidth) : 0; }
+  function moverSlider(sl, paso) {
+    var track = $('[data-slider-track]', sl), n = track.children.length;
+    var j = (indiceSlider(track) + paso + n) % n, x = j * track.clientWidth;
+    try { track.scrollTo({ left: x, behavior: reduce ? 'auto' : 'smooth' }); } catch (e) { track.scrollLeft = x; }
+  }
+  function puntosSlider(track) {                     // los puntos siguen a la foto visible (al deslizar o con las flechas)
+    var i = indiceSlider(track), sl = track.parentNode;
+    $$('.slider__dots i', sl).forEach(function (d, k) { d.classList.toggle('is-on', k === i); });
+  }
+  /* Las fotos 2, 3… de cada carrusel se piden en cuanto la tarjeta se acerca a la pantalla, para que al deslizar ya estén
+     (la carga diferida del navegador no siempre las ve dentro de un recuadro que se desliza de lado) */
+  function precargarSliders(raiz) {
+    var sl = $$('[data-slider]', raiz);
+    function cargar(s) { $$('img', s).forEach(function (img) { img.loading = 'eager'; }); }
+    if (!('IntersectionObserver' in window)) { sl.forEach(cargar); return; }
+    var io = new IntersectionObserver(function (items) {
+      items.forEach(function (it) { if (it.isIntersecting) { cargar(it.target); io.unobserve(it.target); } });
+    }, { rootMargin: '300px 0px' });
+    sl.forEach(function (s) { io.observe(s); });
   }
   /* Precio de la tarjeta: monto + la medida a la que corresponde, y debajo la invitación a cotizar otra medida */
   function precioTarjeta(p) {
@@ -257,9 +300,16 @@
     cont.addEventListener('click', function (e) {
       var add = e.target.closest('[data-add]');
       if (add) { var p = porId[add.getAttribute('data-add')]; if (p) { agregar({ p: p, medida: medidaInicial(p), color: OPC.color[0], qty: 1 }); aviso('Agregado a tu cotización · ' + p.ref); } return; }
+      var go = e.target.closest('[data-slider-go]');
+      if (go) { moverSlider(go.closest('[data-slider]'), +go.getAttribute('data-slider-go')); return; }
       var open = e.target.closest('[data-open]');
-      if (open) abrirFicha(open.getAttribute('data-open'));
+      if (open) abrirFicha(open.getAttribute('data-open'), +(open.getAttribute('data-foto-i') || 0));
     });
+    var tPuntos = 0;                                   // «scroll» no burbujea: se escucha en captura para todos los carruseles
+    cont.addEventListener('scroll', function (e) {
+      var t = e.target; if (!t.hasAttribute || !t.hasAttribute('data-slider-track')) return;
+      cancelAnimationFrame(tPuntos); tPuntos = requestAnimationFrame(function () { puntosSlider(t); });
+    }, true);
     window.addEventListener('hashchange', function () {
       var pz = location.hash.match(/^#pieza-(.+)$/);                       // enlace a una pieza con la página ya abierta
       if (pz && porId[pz[1]]) { abrirFicha(pz[1]); return; }
@@ -288,7 +338,7 @@
         '<p class="apartado__iva">Precios en pesos mexicanos con IVA incluido · Personalizables en medida, color y diseño</p></div>' +
         '<span class="apartado__count">' + items.length + (items.length === 1 ? ' pieza' : ' piezas') + '</span></header>' +
       '<div class="grid">' + rejilla(items, todo) + '</div>';
-    function pintar() { cont.innerHTML = contenido; revisarFotos(cont); lupa(cont); textos(cont); }
+    function pintar() { cont.innerHTML = contenido; revisarFotos(cont); lupa(cont); textos(cont); precargarSliders(cont); }
     if (inicial) { pintar(); return; }                                            // el loader revela la primera vez
     // Si la barra de pestañas está fija y el panel quedó arriba, regresa al inicio del panel
     function alInicio() {
@@ -348,8 +398,9 @@
     $('[data-det-medida]', pd).hidden = sel.medida !== A_MEDIDA;
     $('[data-det-color]', pd).hidden = sel.color !== OPC.color[1];
   }
-  function abrirFicha(id) {
+  function abrirFicha(id, foto) {
     var p = porId[id]; if (!p || !pd) return;
+    var f0 = Math.min(Math.max(foto || 0, 0), p.fotos.length - 1);     // desde un carrusel: abre en la foto que se veía
     actual = p; sel = { medida: medidaInicial(p), color: OPC.color[0], medidaDet: '', colorDet: '', qty: 1 };
     $('[data-pd-cat]', pd).textContent = (catPorId[p.categoria] || {}).nombre || '';
     $('[data-pd-ref]', pd).textContent = 'Ref. ' + p.ref;
@@ -368,7 +419,7 @@
     $('[data-pd-qty]', pd).textContent = '1';
     var ig = $('[data-pd-ig]', pd);
     if (p.ig && p.ig.url) { ig.hidden = false; ig.href = p.ig.url; ig.querySelector('span').textContent = 'Ver publicación en Instagram · @' + p.ig.cuenta; } else ig.hidden = true;
-    detallesVisibles(); pintarPrecio(); verFoto(0); actualizarEnlaceFicha();
+    detallesVisibles(); pintarPrecio(); verFoto(f0); actualizarEnlaceFicha();
     abrirDialogo(pd);
   }
   function lineaFicha() { return { p: actual, medida: sel.medida, color: sel.color, medidaDet: sel.medidaDet, colorDet: sel.colorDet, qty: sel.qty }; }

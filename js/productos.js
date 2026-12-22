@@ -22,6 +22,7 @@
      Cuadro con arte textil lineal; cuadro de yute de 80 × 80 (barras en paralelo) . 03 Arte textil lineal
      Tapices, tapices con embarrilado, tubos fiber emballage, acentos decorativos ... 04 Decoración de pared
      Gran formato: 22-dic la clienta cambió todo el apartado por sus piezas (sin precio) . 05 Piezas a gran formato
+       (6 piezas: instalaciones, trenzas, espejo, nudos, trenza colgante con luz y trenza con nudos para muro)
      Lámparas (colgantes, candelabro, exterior/interior, mesa y piso, pared) ........ 06 Lámparas
    «grupo» solo ordena (ya no se muestran subtítulos: la clienta pidió las fotos alineadas de 3 en 3, sin huecos).
 
@@ -37,7 +38,7 @@
      nota         aclaración que se muestra en la ficha (ej. descuentos por volumen)
      volumen      desde cuántas piezas baja el precio (lo avisa en la cotización y en el mensaje)
      ficha        [['Material', '…'], …] → solo datos del catálogo (opcional)
-     fotos        ['archivo.jpg', …] en assets/img/productos/ (la primera es la portada de la tarjeta; todas se ven en la ficha)
+     fotos        ['archivo.jpg', …] en assets/img/productos/ (la primera es la portada; con 2 o más, la tarjeta se desliza entre ellas y todas se ven en la ficha)
      foco         ['100% 50%', …] (opcional) encuadre de cada foto cuando la pieza no está al centro
      alt          descripción de la foto principal
      etiqueta     texto corto opcional sobre la foto
@@ -163,10 +164,13 @@ window.GENIA_PRODUCTOS = [
     alt: 'Tapiz de flecos largos en café, arena y chocolate que caen desde una barra negra, sobre una sala' },
   { id: 'tapiz-sogas-amarres', categoria: 'decoracion-pared', grupo: 'Tapices de pared', nombre: 'Tapiz de pared con sogas de algodón y amarres de color',
     resumen: '110 × 80 cm',
-    descripcion: 'Sogas gruesas de algodón anudadas y recogidas con amarres de color sobre una barra. Contraste de volumen en crudo y azul para muros amplios.',
+    descripcion: 'Sogas gruesas de algodón anudadas y recogidas con amarres de color sobre una barra. Contraste de volumen en crudo y color, en vino o en azul marino, para muros amplios y cabeceras.',
     opciones: [{ etiqueta: '110 × 80 cm', precio: 6800 }],
-    fotos: ['tapiz-sogas-amarres-1.jpg'],
-    alt: 'Tapiz de sogas de algodón en crudo con cordones y amarres azul marino, colgado de una barra' },
+    ficha: [['Color de los amarres', 'Vino o azul marino']],
+    /* 22-dic, WhatsApp de la clienta: «Esta poner en lugar de una azul o colocar las 2» → van las 2 en la misma tarjeta
+       (se deslizan); la de color vino primero. */
+    fotos: ['tapiz-sogas-amarres-vino-1.jpg', 'tapiz-sogas-amarres-1.jpg'],
+    alt: 'Tapiz de sogas de algodón en crudo con cordones y amarres color vino, colgado de una barra sobre la cabecera de una cama' },
   { id: 'tapiz-hojas-textiles', categoria: 'decoracion-pared', grupo: 'Tapices de pared', nombre: 'Tapiz de pared con hojas textiles',
     resumen: '110 × 70 cm · 25 hojas aprox.',
     descripcion: 'Alrededor de 25 hojas tejidas en tonos neutros que cuelgan de una rama. Una pieza orgánica y alegre para la sala o la recámara.',
@@ -292,6 +296,22 @@ window.GENIA_PRODUCTOS = [
     ficha: [['Medida', 'La que desees'], ['Color', 'El que elijas'], ['Proceso', 'Al menos 2 personas y varios kilos de hilo']],
     fotos: ['nudos-columna-1.jpg'],
     alt: 'Dos columnas de nudos de gran formato, una color caramelo y otra verde salvia, que cuelgan del techo hasta el piso' },
+  /* 22-dic, WhatsApp de la clienta: «Estas son de gran formato y me gustaría que las pusieras juntas… para deslizar y puedan
+     ver ambas en el mismo recuadro» → una tarjeta con las 2 fotos. Y «Esta es de gran formato» → la trenza con nudos. */
+  { id: 'trenza-colgante-luz', categoria: 'gran-formato', nombre: 'Trenza colgante con luz',
+    resumen: 'De techo, con flecos iluminados',
+    descripcion: 'Trenza monumental de algodón tejida a mano que cuelga del techo en una curva suave y remata en flecos con luz cálida. Escultura y lámpara a la vez para salas de doble altura, recibidores y espacios comerciales.',
+    precioTexto: 'Cotiza la medida que deseas',
+    ficha: [['Medida', 'La que desees'], ['Color', 'El que elijas'], ['Proceso', 'Al menos 2 personas y varios kilos de hilo']],
+    fotos: ['trenza-colgante-luz-1.jpg', 'trenza-colgante-luz-2.jpg'],
+    alt: 'Trenza de algodón crudo de gran formato que cuelga del techo de una sala como guirnalda, con flecos iluminados en los extremos' },
+  { id: 'trenza-nudos-muro', categoria: 'gran-formato', nombre: 'Trenza con nudos para muro',
+    resumen: 'A la medida de tu muro',
+    descripcion: 'Trenza gruesa tejida a mano que recorre el muro en ondas, con nudos y remates de flecos. Un trazo de color y volumen sobre el sofá o la cabecera, en el tono que elijas.',
+    precioTexto: 'Cotiza la medida que deseas',
+    ficha: [['Medida', 'La que desees'], ['Color', 'El que elijas']],
+    fotos: ['trenza-nudos-muro-1.jpg'],
+    alt: 'Trenza de gran formato color caramelo con dos nudos, colgada en ondas sobre un sofá blanco' },
 
   /* ── 06 · LÁMPARAS ───────────────────────────────────────── PDF pp. 8-10 */
   { id: 'lampara-prisma', categoria: 'lamparas', grupo: 'Colgantes', nombre: 'Lámpara prisma',
