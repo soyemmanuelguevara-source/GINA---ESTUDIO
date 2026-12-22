@@ -5,7 +5,9 @@
    FUENTE: «Catálogo Genia deco 25-26.pdf» (catálogo oficial 2025-2026 de la clienta, 16 páginas), revisado pieza por pieza.
    PRECIOS CON IVA INCLUIDO (pedido de la clienta, 21-dic-2026, «LANDING GENIA.pdf»): cada precio del catálogo (que viene sin IVA)
    se multiplicó por 1.16 y se redondeó HACIA ARRIBA a la centena cerrada (ej. $1,600 + IVA = $1,856 → $1,900).
-   Sin excepciones: el tafetán que la clienta pidió en $8,500 (con marco, sin IVA) quedó en $9,900 con IVA.
+   El tafetán que la clienta pidió en $8,500 (con marco, sin IVA) quedó en $9,900 con IVA. EXCEPCIÓN (22-dic, decisión del
+   usuario): los precios que la clienta mandó por WhatsApp ese día van TAL CUAL los escribió, sin sumar IVA:
+   discos $2,800 c/u · coletas $750 c/u y set de 3 $2,100 · espirales 40 cm $1,500.
    Si cambia un precio, escribirlo YA con IVA y redondeado. Todas las piezas se pueden personalizar en medida,
    color o diseño: lo que no está en el catálogo se cotiza por WhatsApp.
 
@@ -19,7 +21,7 @@
      Entretejido formato chico 50 × 50 (la clienta lo pasó aquí, 21-dic) ............ 04 Decoración de pared
      Cuadro con arte textil lineal; cuadro de yute de 80 × 80 (barras en paralelo) . 03 Arte textil lineal
      Tapices, tapices con embarrilado, tubos fiber emballage, acentos decorativos ... 04 Decoración de pared
-     «Decoración gran formato» (nudos de 2.50 a 3 m e instalaciones) ................ 05 Piezas a gran formato
+     Gran formato: 22-dic la clienta cambió todo el apartado por sus piezas (sin precio) . 05 Piezas a gran formato
      Lámparas (colgantes, candelabro, exterior/interior, mesa y piso, pared) ........ 06 Lámparas
    «grupo» solo ordena (ya no se muestran subtítulos: la clienta pidió las fotos alineadas de 3 en 3, sin huecos).
 
@@ -51,7 +53,7 @@ window.GENIA_CATEGORIAS = [
   { id: 'decoracion-pared', nombre: 'Decoración de pared',
     intro: 'Cuadros entretejidos, tapices de macramé y de embarrilado, tubos de fibra y acentos decorativos para vestir tu muro (sobre la cabecera, el sofá, el recibidor o el pasillo) y tus mesas y consolas.' },
   { id: 'gran-formato', nombre: 'Piezas a gran formato',
-    intro: 'Nudos e instalaciones monumentales, elaborados al menos entre dos personas y con varios kilos de hilo. El tamaño se define según el espacio donde se instalan.' },
+    intro: 'Instalaciones, trenzas, espejos y nudos monumentales, elaborados al menos entre dos personas y con varios kilos de hilo. El tamaño se define según el espacio donde se instalan: cotiza la medida que deseas.' },
   { id: 'lamparas', nombre: 'Lámparas',
     intro: 'Lámparas tejidas a mano con yute y fibras: colgantes, tipo candelabro, de exterior e interior, de mesa, de piso y de pared. Iluminan y decoran a la vez.' }
 ];
@@ -173,10 +175,13 @@ window.GENIA_PRODUCTOS = [
     fotos: ['tapiz-hojas-textiles-1.jpg'],
     alt: 'Tapiz de hojas textiles en gris, arena y crudo colgadas de una rama sobre un muro blanco' },
 
+  /* 22-dic: la clienta avisó que esta imagen salía repetida. Su catálogo pone la MISMA foto en la p. 7 (120 × 150, $8,500)
+     y en la p. 13 (110 × 130 con soporte de metal o madera, $8,500): es una sola pieza en dos medidas → una sola tarjeta. */
   { id: 'tapiz-embarrilado-color-120x150', categoria: 'decoracion-pared', grupo: 'Tapices con embarrilado', nombre: 'Tapiz de pared de algodón con embarrilado de color',
-    resumen: '120 × 150 cm',
-    descripcion: 'Cordones de algodón envueltos a mano (embarrilado) en franjas de color que se repiten a lo ancho. Ritmo, textura y color en un formato amplio.',
-    opciones: [{ etiqueta: '120 × 150 cm', precio: 9900 }],
+    resumen: '110 × 130 y 120 × 150 cm',
+    descripcion: 'Cordones de algodón envueltos a mano (embarrilado) en franjas de color que se repiten a lo ancho. Ritmo, textura y color en un formato amplio, colgado de un soporte de metal o de madera.',
+    opciones: [{ etiqueta: '110 × 130 cm', precio: 9900 }, { etiqueta: '120 × 150 cm', precio: 9900 }],
+    ficha: [['Soporte', 'De metal o de madera']],
     fotos: ['tapiz-embarrilado-color-120x150-1.jpg'],
     alt: 'Tapiz de cordones de algodón en crudo con franjas de embarrilado malva y verde salvia, colgado de una barra negra' },
   { id: 'tapiz-algodon-peinado-yute', categoria: 'decoracion-pared', grupo: 'Tapices con embarrilado', nombre: 'Tapiz de pared de algodón peinado con embarrilado de yute u otro',
@@ -192,13 +197,6 @@ window.GENIA_PRODUCTOS = [
     ficha: [['Base', 'Algodón engomado color crudo / hueso'], ['Embarrilado', 'De color, con hilos de diferentes tipos']],
     fotos: ['tapiz-embarrilado-esferas-1.jpg', 'tapiz-embarrilado-esferas-2.jpg', 'tapiz-embarrilado-esferas-3.jpg'],
     alt: 'Tapiz de columnas de esferas de algodón en crudo con embarrilados negros, cafés y dorados, sobre un muro de piedra' },
-  { id: 'tapiz-embarrilado-color-110x130', categoria: 'decoracion-pared', grupo: 'Tapices con embarrilado', nombre: 'Tapiz de pared de algodón y embarrilado de color',
-    resumen: '110 × 130 cm · Soporte de metal o madera',
-    descripcion: 'Mechones de algodón con bandas de embarrilado en tonos suaves que forman franjas horizontales. Se cuelga de un soporte de metal o de madera.',
-    opciones: [{ etiqueta: '110 × 130 cm', precio: 9900 }],
-    ficha: [['Soporte', 'De metal o de madera']],
-    fotos: ['tapiz-embarrilado-color-110x130-1.jpg'],
-    alt: 'Tapiz de mechones de algodón en crudo con bandas de embarrilado malva y verde, colgado de una barra negra' },
 
   { id: 'tubos-fiber-emballage', categoria: 'decoracion-pared', grupo: 'Tubos fiber emballage', nombre: 'Tubos fiber emballage',
     resumen: '1 y 1.40 m de largo · Precio por tubo',
@@ -213,17 +211,19 @@ window.GENIA_PRODUCTOS = [
   { id: 'discos-cuerda-borla', categoria: 'decoracion-pared', grupo: 'Acentos decorativos', nombre: 'Discos de cuerda con borla',   // nombre propuesto: el catálogo no le da nombre
     resumen: '30 y 50 cm de diámetro',
     descripcion: 'Discos de cuerda en espiral con una borla que cae al frente. Un acento escultórico para el recibidor, junto a una lámpara o al lado de la cama.',
-    opciones: [{ etiqueta: '30 cm de diámetro × 80 cm de alto', precio: 2100 }, { etiqueta: '50 cm de diámetro × 100 cm de alto', precio: 2700 }],
+    // 22-dic, WhatsApp: «El precio $2800 c/u. La medida queda igual» → $2,800 TAL CUAL (decisión del usuario), en las dos medidas
+    opciones: [{ etiqueta: '30 cm de diámetro × 80 cm de alto', precio: 2800 }, { etiqueta: '50 cm de diámetro × 100 cm de alto', precio: 2800 }],
     ficha: [['Base', 'MDF de 15 mm'], ['Material', 'Algodón']],
-    fotos: ['discos-cuerda-borla-1.jpg'],
-    alt: 'Dos discos de cuerda en espiral color crudo con borlas, uno con cuentas negras, sobre un muro junto a una lámpara' },
+    fotos: ['discos-cuerda-borla-2.jpg'],   // 22-dic: foto nueva de la clienta (la anterior no era suya)
+    alt: 'Dos discos de cuerda en espiral color crudo, uno con borla de esferas negras y otro con borla cruda y franja verde, sobre un sofá blanco' },
   { id: 'coletas-embarrilado', categoria: 'decoracion-pared', grupo: 'Acentos decorativos', nombre: 'Coletas con embarrilado',
-    resumen: 'Set de 3 o por pieza · 60 a 70 cm',
+    resumen: 'Set de 3 o por pieza · 40 × 70 cm',
     descripcion: 'Mechones de algodón con un embarrilado de color en la parte superior. En serie de tres crean ritmo en un pasillo o sobre una consola.',
-    opciones: [{ etiqueta: 'Set de 3 piezas', precio: 1900 }, { etiqueta: '1 pieza', precio: 700 }],
-    ficha: [['Medida', '60 a 70 cm de alto × 30 cm de ancho']],
-    fotos: ['coletas-embarrilado-1.jpg'],
-    alt: 'Tres coletas de algodón crudo con embarrilado negro en la parte superior, sobre un muro blanco' },
+    // 22-dic, WhatsApp: «Medida 40x70 cm, precio $750 c/u, Set de 3 piezas $2100» → TAL CUAL (decisión del usuario)
+    opciones: [{ etiqueta: '1 pieza · 40 × 70 cm', precio: 750 }, { etiqueta: 'Set de 3 piezas · 40 × 70 cm c/u', precio: 2100 }],
+    ficha: [['Medida', '40 × 70 cm cada pieza']],
+    fotos: ['coletas-embarrilado-2.jpg'],   // 22-dic: foto nueva de la clienta
+    alt: 'Tres coletas de algodón crudo con embarrilado negro en la parte superior, sobre un muro de concreto y un sofá de piel café' },
   { id: 'medusas', categoria: 'decoracion-pared', grupo: 'Acentos decorativos', nombre: 'Medusas',
     resumen: 'Par o por pieza · 50 y 80 cm',
     descripcion: 'Medio círculo de madera de pino barnizada con una cascada de flecos. Se ven increíbles en par, a distintas alturas.',
@@ -248,7 +248,8 @@ window.GENIA_PRODUCTOS = [
   { id: 'espirales-color', categoria: 'decoracion-pared', grupo: 'Acentos decorativos', nombre: 'Espirales de color',
     resumen: '40, 50 y 80 cm',
     descripcion: 'Espirales de cuerda en franjas de color con flecos que caen al centro. Gráficas y dinámicas, lucen solas o en pareja.',
-    opciones: [{ etiqueta: '40 cm', precio: 1300 }, { etiqueta: '50 cm', precio: 1800 }, { etiqueta: '80 cm', precio: 2500 }],
+    // 22-dic, WhatsApp (sobre la tarjeta de 40 cm): «Cambiamos el precio a $1500» → $1,500 TAL CUAL (decisión del usuario)
+    opciones: [{ etiqueta: '40 cm', precio: 1500 }, { etiqueta: '50 cm', precio: 1800 }, { etiqueta: '80 cm', precio: 2500 }],
     fotos: ['espirales-color-1.jpg'],
     alt: 'Dos espirales de cuerda en gris oscuro y mostaza con flecos crudos sobre un muro de ladrillo blanco' },
   { id: 'herradura', categoria: 'decoracion-pared', grupo: 'Acentos decorativos', nombre: 'Herradura',
@@ -259,22 +260,38 @@ window.GENIA_PRODUCTOS = [
     fotos: ['herradura-1.jpg', 'herradura-2.jpg'],
     alt: 'Herradura de trenza negra con flecos largos y embarrilado dorado' },
 
-  /* ── 05 · PIEZAS A GRAN FORMATO ──────────────────────────── PDF p. 14 «Decoración gran formato» */
-  { id: 'nudos-gran-formato', categoria: 'gran-formato', nombre: 'Nudos gran formato',
-    resumen: '2.50 a 3 m de altura',
-    descripcion: 'Nudos monumentales de techo a piso, tejidos a mano con varios kilos de hilo. Visten columnas, dobles alturas y recibidores, en el color que prefieras.',
-    precioTexto: '$3,300 – $4,100+', desde: 3300,
-    nota: 'El precio depende de la medida: cotiza otras alturas y el color que mejor te convenga.',
-    ficha: [['Altura', '2.50 a 3 m'], ['Elaboración', 'Al menos 2 personas y varios kilos de hilo']],
-    fotos: ['nudos-gran-formato-1.jpg'],   // 21-dic: la clienta quitó las fotos 2 y 3 (enviará otras)
-    alt: 'Dos nudos de gran formato, uno mostaza y otro gris, que caen hasta el piso junto a una columna' },
-  { id: 'instalaciones-gran-formato', categoria: 'gran-formato', nombre: 'Instalaciones de gran formato',   // las fotos de la p. 14 que no son nudos; el catálogo no les da precio
+  /* ── 05 · PIEZAS A GRAN FORMATO ──────────────────────────── 22-dic, WhatsApp de la clienta
+     Quitó las 2 piezas que había («no son mías, las tenía en mi catálogo pero para la web prefiero quitarlas») y mandó
+     las que van: instalaciones (3 fotos), trenzas, espejo y nudos. Sin precio: en el lugar del precio va
+     «Cotiza la medida que deseas» (pedido de la clienta) y se agregan a la cotización como cualquier pieza. */
+  { id: 'instalaciones-gran-formato', categoria: 'gran-formato', nombre: 'Instalaciones de gran formato',
     resumen: 'A la medida de tu muro',
-    descripcion: 'Cortinas de flecos, trenzas monumentales e instalaciones que visten un muro completo. El tamaño se define según el espacio donde se instalará cada pieza.',
-    precioTexto: 'Cotiza según tu espacio',
-    ficha: [['Elaboración', 'Al menos 2 personas y varios kilos de hilo']],
-    fotos: ['instalaciones-gran-formato-1.jpg', 'instalaciones-gran-formato-2.jpg'], foco: ['38% 50%'],
-    alt: 'Cortina de flecos en crudo con borde ondulado que cubre un muro completo sobre un sofá largo con cojines cafés' },
+    descripcion: 'Cortinas de macramé y de embarrilado que visten un muro completo, de techo a piso. Cada instalación se diseña según el espacio donde vivirá la pieza.',
+    precioTexto: 'Cotiza la medida que deseas',
+    ficha: [['Medida', 'La que desees'], ['Proceso', 'Al menos 2 personas y varios kilos de hilo']],
+    fotos: ['instalacion-macrame-yute-1.jpg', 'instalacion-macrame-yute-2.jpg', 'instalacion-embarrilado-1.jpg'],
+    alt: 'Instalación de macramé de yute de muro completo, con columnas de nudos en espiral que caen hasta el piso' },
+  { id: 'trenzas-gran-formato', categoria: 'gran-formato', nombre: 'Trenzas gran formato',
+    resumen: 'A la medida de tu espacio',
+    descripcion: 'Trenzas monumentales tejidas a mano con varios kilos de hilo, que rematan en una cascada de flecos. Visten dobles alturas, recibidores y muros altos, en el color que elijas.',
+    precioTexto: 'Cotiza la medida que deseas',
+    ficha: [['Medida', 'La que desees'], ['Color', 'El que elijas']],
+    fotos: ['trenzas-gran-formato-1.jpg'],
+    alt: 'Dos trenzas de gran formato, una en tono arena y otra en negro, colgadas de aros negros junto a un ventanal' },
+  { id: 'espejo-gran-formato', categoria: 'gran-formato', nombre: 'Espejo de gran formato',
+    resumen: 'A la medida de tu espacio',
+    descripcion: 'Espejo redondo con un marco de fibras tejidas a mano en capas de flecos, como un sol. Protagonista sobre una consola, una banca o en el recibidor.',
+    precioTexto: 'Cotiza la medida que deseas',
+    ficha: [['Medida', 'La que desees']],
+    fotos: ['espejo-fibras-1.jpg'],
+    alt: 'Espejo redondo de gran formato con marco de fibras tejidas en tono natural, sobre una banca de madera' },
+  { id: 'nudos-gran-formato', categoria: 'gran-formato', nombre: 'Nudos gran formato',
+    resumen: 'De techo a piso',
+    descripcion: 'Columnas de nudos tejidos a mano que van del techo al piso y rematan en flecos amplios. Visten columnas, dobles alturas y recibidores, en el color que prefieras.',
+    precioTexto: 'Cotiza la medida que deseas',
+    ficha: [['Medida', 'La que desees'], ['Color', 'El que elijas'], ['Proceso', 'Al menos 2 personas y varios kilos de hilo']],
+    fotos: ['nudos-columna-1.jpg'],
+    alt: 'Dos columnas de nudos de gran formato, una color caramelo y otra verde salvia, que cuelgan del techo hasta el piso' },
 
   /* ── 06 · LÁMPARAS ───────────────────────────────────────── PDF pp. 8-10 */
   { id: 'lampara-prisma', categoria: 'lamparas', grupo: 'Colgantes', nombre: 'Lámpara prisma',

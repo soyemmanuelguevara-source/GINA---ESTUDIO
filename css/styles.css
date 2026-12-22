@@ -1175,6 +1175,34 @@ body { font-weight: 400; }
 /* · Pie: la última línea (© y «Envíos a todo México y al extranjero») queda por encima del botón flotante de WhatsApp */
 .footer { padding-bottom: calc(clamp(14px, 2.4vw, 28px) + 56px + 22px + env(safe-area-inset-bottom)); }
 
+/* ══════════════════════════════════════════════════════════════
+   23 · CAMBIOS DEL 22-DIC (WhatsApp de la clienta)
+   ══════════════════════════════════════════════════════════════ */
+/* · Colección: la foto del encabezado más grande («siento que la imagen quedó pequeña»). En escritorio ocupa
+     cerca de la mitad del ancho; en celular sigue a todo lo ancho (regla de max-width: 900px de arriba). */
+.shop__head > div { flex: 1 1 380px; }
+.shop__foto { flex: 0 1 520px; }
+.shop__foto { flex: 0 1 clamp(380px, 48%, 600px); }
+@media (max-width: 900px) { .shop__foto { flex-basis: 100%; } }
+
+/* · Materiales: «¿Solo te interesa adquirir materiales?» más grande, en un recuadro claro para que llame la atención */
+.materiales__venta { max-width: 560px; padding: clamp(22px, 3vw, 34px); background: rgba(250, 247, 241, .66); border: 1px solid rgba(17, 17, 17, .16); box-shadow: 0 26px 50px -34px rgba(17, 17, 17, .45); }
+.materiales__venta h3 { font: 400 clamp(1.75rem, 2.9vw, 2.4rem)/1.12 var(--f-display); letter-spacing: 0; color: var(--ink); }
+.materiales__venta h3 em { font-style: italic; font-weight: 500; }
+.materiales__venta p { margin-top: 12px; }
+
+/* · Materiales: collage. Con 3 fotos, la primera (conos de hilo) va arriba a todo lo ancho y dos abajo; con 2 o 4 quedan
+     en rejilla de 2; con 1, a todo lo ancho. Un solo marco fino rodea todo el collage. */
+.materiales__fotos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; outline: 1px solid rgba(17, 17, 17, .35); outline-offset: 10px; }
+.materiales__fotos .media { outline: 0; box-shadow: 0 30px 50px -30px rgba(17, 17, 17, .5); }
+.materiales__fotos .media:only-child { grid-column: 1 / -1; }
+.materiales__fotos .media:first-child:nth-last-child(2n+3) { grid-column: 1 / -1; aspect-ratio: 16 / 11; }
+@supports not (aspect-ratio: 1 / 1) { .materiales__fotos .media:first-child:nth-last-child(2n+3)::before { padding-top: 68.75%; } }
+@media (max-width: 900px) { .materiales__fotos { max-width: 520px; } }
+/* Collage que armó la clienta: una sola imagen cuadrada, completa (sin recorte) */
+.materiales__fotos .media--collage, .materiales__fotos .media--collage:first-child:nth-last-child(2n+3) { aspect-ratio: 1 / 1; }
+@supports not (aspect-ratio: 1 / 1) { .materiales__fotos .media--collage::before { padding-top: 100%; } }
+
 /* Movimiento reducido: sin animaciones decorativas */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

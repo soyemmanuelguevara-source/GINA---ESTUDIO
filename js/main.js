@@ -39,8 +39,9 @@
   var A_MEDIDA = 'A la medida';
   function dinero(n) { return '$' + Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
   function tieneOpciones(p) { return !!(p.opciones && p.opciones.length); }
+  function sinPrecio(p) { return !tieneOpciones(p) && !/\d/.test(p.precioTexto || ''); }   // gran formato: «Cotiza la medida que deseas»
   function medidasDe(p) { return (tieneOpciones(p) ? p.opciones.map(function (o) { return o.etiqueta; }) : ['Como en la foto']).concat(A_MEDIDA); }
-  function medidaInicial(p) { return tieneOpciones(p) ? opcionBase(p).etiqueta : medidasDe(p)[0]; }
+  function medidaInicial(p) { return tieneOpciones(p) ? opcionBase(p).etiqueta : sinPrecio(p) ? A_MEDIDA : medidasDe(p)[0]; }   // gran formato abre en «A la medida» con el campo para escribirla
   function precioDe(p, medida) {
     var o = (p.opciones || []).filter(function (x) { return x.etiqueta === medida; })[0];
     return o ? o.precio : null;
@@ -56,7 +57,7 @@
   function textoPrecioLinea(p, medida) {           // precio de la medida elegida (cotización y WhatsApp)
     var n = precioDe(p, medida);
     if (n != null) return dinero(n) + ' MXN';
-    if (medida === A_MEDIDA) return 'A cotizar';
+    if (medida === A_MEDIDA) return sinPrecio(p) ? p.precioTexto : 'A cotizar';
     return textoPrecio(p);
   }
 
@@ -333,6 +334,7 @@
     var aMedida = sel.medida === A_MEDIDA;
     $('[data-pd-precio]', pd).textContent = textoPrecioLinea(actual, sel.medida);
     $('[data-pd-precio-nota]', pd).textContent = aMedida ? 'Te cotizamos la medida que necesites, sin compromiso'
+      : sinPrecio(actual) ? 'Agrégala a tu cotización y dinos la medida: te enviamos el precio por WhatsApp' + (actual.nota ? ' · ' + actual.nota : '')
       : 'IVA incluido · Cotiza en otra medida, más grande o más pequeña' + (actual.nota ? ' · ' + actual.nota : '');
   }
   function verFoto(i) {
@@ -544,7 +546,7 @@
         'Ref. ' + it.p.ref + ' · Cantidad: ' + it.qty + '\n' +
         'Medida: ' + textoMedida(it) + '\n' +
         'Color: ' + textoColor(it) + '\n' +
-        'Precio: ' + textoPrecioCant(it) + '\n' +
+        'Precio: ' + (sinPrecio(it.p) ? 'A cotizar' : textoPrecioCant(it)) + '\n' +
         (link ? 'Ver pieza: ' + link + '\n' : '');
     });
     var tt = totales(items);
