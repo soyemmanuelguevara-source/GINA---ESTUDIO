@@ -108,14 +108,50 @@ window.GENIA_PRODUCTOS = [
     alt: 'Cuadro entretejido con franjas de cuerda en azul marino, mostaza, arena, gris y blanco, enmarcado en madera sobre un sofá blanco' },
 
   /* ── 03 · ARTE TEXTIL LINEAL ─────────────────────────────── PDF pp. 3 y 5 */
-  { id: 'cuadro-lineal', categoria: 'lineal', nombre: 'Cuadro con arte textil lineal',
+  /* 23-dic, WhatsApp de la clienta (fotos del 22-dic): «me interesa que estas no estén escondidas, sino que estén a la vista
+     en la sección de arte textil lineal». Cada diseño va en SU PROPIA tarjeta y al INICIO del apartado (antes la multicolor
+     era la 2.ª foto de «Cuadro con arte textil lineal» y solo se veía al abrir la ficha). Todas son cuadros de arte textil
+     lineal: mismas medidas y precios del catálogo (80 × 120 y 100 × 100 cm; $6,500 sin marco y $8,500 con marco + IVA). */
+  { id: 'cuadro-lineal-franja-azul', categoria: 'lineal', nombre: 'Cuadro lineal con franja azul',
     resumen: '80 × 120 y 100 × 100 cm',
-    descripcion: 'Hilos tendidos a mano en líneas paralelas que dibujan una geometría de profundidad y ritmo. En un solo tono para un efecto sereno, o en varios colores para una pieza llena de movimiento.',
+    descripcion: 'Hilos en crudo tendidos a mano en líneas apretadas, cruzados al centro por una franja vertical en azul petróleo. Sereno, luminoso y con un acento de color que ordena el muro.',
     opciones: [{ etiqueta: '80 × 120 cm · Sin marco', precio: 7600 }, { etiqueta: '80 × 120 cm · Con marco', precio: 9900 },
                { etiqueta: '100 × 100 cm · Sin marco', precio: 7600 }, { etiqueta: '100 × 100 cm · Con marco', precio: 9900 }],
     ficha: [['Material', 'Algodón o poliéster'], ['Color', 'El que elijas']],
-    fotos: ['cuadro-lineal-1.jpg', 'cuadro-lineal-4.jpg', 'cuadro-lineal-2.jpg'], foco: ['39% 50%'],   // 21-dic: fuera la -3 (borrosa); -4 = multicolor enviada por WhatsApp
-    alt: 'Cuadro de arte textil lineal en ocre con hilos paralelos que forman rectángulos escalonados, junto a una ventana' },
+    fotos: ['cuadro-lineal-franja-azul-1.jpg'],
+    alt: 'Cuadro de arte textil lineal en crudo con una franja vertical azul petróleo al centro, sobre una consola de madera rústica' },
+  { id: 'cuadro-lineal', categoria: 'lineal', nombre: 'Cuadro con arte textil lineal',
+    resumen: '80 × 120 y 100 × 100 cm',
+    descripcion: 'Hilos tendidos a mano en líneas paralelas que dibujan rectángulos escalonados, con profundidad y ritmo. En un solo tono para un efecto sereno: mostaza, ocre, arena o el color que elijas.',
+    opciones: [{ etiqueta: '80 × 120 cm · Sin marco', precio: 7600 }, { etiqueta: '80 × 120 cm · Con marco', precio: 9900 },
+               { etiqueta: '100 × 100 cm · Sin marco', precio: 7600 }, { etiqueta: '100 × 100 cm · Con marco', precio: 9900 }],
+    ficha: [['Material', 'Algodón o poliéster'], ['Color', 'El que elijas']],
+    fotos: ['cuadro-lineal-5.jpg', 'cuadro-lineal-1.jpg', 'cuadro-lineal-2.jpg'], foco: ['', '39% 50%'],   // 23-dic: portada nueva (mostaza sobre la sala); la multicolor (-4) pasó a su propia tarjeta
+    alt: 'Cuadro de arte textil lineal en mostaza con hilos paralelos que forman rectángulos escalonados, sobre un sofá gris claro' },
+  { id: 'cuadro-lineal-multicolor', categoria: 'lineal', nombre: 'Cuadro lineal multicolor',
+    resumen: '80 × 120 y 100 × 100 cm',
+    descripcion: 'Bloques de hilos en café, negro, mostaza, gris, rosa palo y crudo que se cruzan en horizontal y en vertical. Una composición con mucho movimiento para ser la pieza protagonista del muro.',
+    opciones: [{ etiqueta: '80 × 120 cm · Sin marco', precio: 7600 }, { etiqueta: '80 × 120 cm · Con marco', precio: 9900 },
+               { etiqueta: '100 × 100 cm · Sin marco', precio: 7600 }, { etiqueta: '100 × 100 cm · Con marco', precio: 9900 }],
+    ficha: [['Material', 'Algodón o poliéster'], ['Colores', 'Los de la foto o los que elijas']],
+    fotos: ['cuadro-lineal-4.jpg'],
+    alt: 'Cuadro de arte textil lineal multicolor con bloques de hilos café, negro, mostaza, gris y crudo sobre un muro gris' },
+  { id: 'cuadro-lineal-horizontal', categoria: 'lineal', nombre: 'Cuadro lineal en azules y ocres',
+    resumen: '80 × 120 y 100 × 100 cm',
+    descripcion: 'Franjas horizontales de hilo en azul marino, celeste, ocre, arena y crudo, como un paisaje en movimiento. Formato apaisado ideal sobre el sofá o la cabecera.',
+    opciones: [{ etiqueta: '80 × 120 cm · Sin marco', precio: 7600 }, { etiqueta: '80 × 120 cm · Con marco', precio: 9900 },
+               { etiqueta: '100 × 100 cm · Sin marco', precio: 7600 }, { etiqueta: '100 × 100 cm · Con marco', precio: 9900 }],
+    ficha: [['Material', 'Algodón o poliéster'], ['Colores', 'Los de la foto o los que elijas']],
+    fotos: ['cuadro-lineal-horizontal-1.jpg'],
+    alt: 'Cuadro horizontal de arte textil lineal con franjas azul marino, celeste, ocre y crudo, enmarcado en madera sobre un sofá beige' },
+  { id: 'cuadro-lineal-reticula-yute', categoria: 'lineal', nombre: 'Cuadro lineal en retícula de yute',
+    resumen: '80 × 120 y 100 × 100 cm',
+    descripcion: 'Líneas de fibra natural entrecruzadas en una retícula fina, enmarcadas en madera oscura. Textura cálida y rústica que acompaña muros de piedra, ladrillo o estuco.',
+    opciones: [{ etiqueta: '80 × 120 cm · Sin marco', precio: 7600 }, { etiqueta: '80 × 120 cm · Con marco', precio: 9900 },
+               { etiqueta: '100 × 100 cm · Sin marco', precio: 7600 }, { etiqueta: '100 × 100 cm · Con marco', precio: 9900 }],
+    ficha: [['Color', 'Natural o el que elijas']],
+    fotos: ['cuadro-lineal-reticula-yute-1.jpg'],
+    alt: 'Cuadro de arte textil lineal en retícula de fibra natural color miel, con marco de madera oscura sobre un sofá de lino' },
   { id: 'cuadro-yute-fibras', categoria: 'lineal', nombre: 'Cuadro de yute con fibras de color',   // nombre propuesto: el catálogo solo dice «80x80 cms. $4,500»
     resumen: '80 × 80 cm',
     descripcion: 'Barras envueltas en fibras de colores, con remates de yute deshilado, alineadas en paralelo sobre una base de yute natural y enmarcadas en madera. Rústico, cálido y gráfico.',
@@ -124,6 +160,15 @@ window.GENIA_PRODUCTOS = [
     alt: 'Cuadro enmarcado con base de yute y seis barras envueltas en fibras negras, blancas, cafés y grises con remates de yute' },
 
   /* ── 04 · DECORACIÓN DE PARED ────────────────────────────── PDF pp. 5, 7, 11, 13 y 15 */
+  /* 23-dic, WhatsApp de la clienta: «Esta también se me pasó creo, ponla en DECORACIÓN DE PARED». Va al inicio del apartado
+     para que se vea. Sin precio en su mensaje: se cotiza por WhatsApp (pendiente que la clienta dé medida y precio). */
+  { id: 'mandala-discos-yute', categoria: 'decoracion-pared', nombre: 'Mandala de discos de yute',
+    resumen: 'Pieza circular · a la medida',
+    descripcion: 'Discos de yute tejidos en espiral y montados sobre un aro, como una flor que se abre. Una pieza escultórica, cálida y natural para el muro principal de la sala.',
+    precioTexto: 'Cotiza la medida que deseas',
+    ficha: [['Medida', 'La que desees'], ['Material', 'Yute natural']],
+    fotos: ['mandala-discos-yute-1.jpg'],
+    alt: 'Mandala circular de discos de yute en espiral montados sobre un aro, colgado sobre un sofá de lino' },
   { id: 'cuadro-entretejido-chico', categoria: 'decoracion-pared', nombre: 'Cuadro con arte textil entretejido · Formato chico',
     resumen: '50 × 50 cm',
     descripcion: 'Bloques de color entretejidos a mano que forman composiciones geométricas. En formato chico se lucen en pareja o en serie, sobre un sofá, una cabecera o un escritorio.',
