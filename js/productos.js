@@ -26,6 +26,12 @@
      Lámparas (colgantes, candelabro, exterior/interior, mesa y piso, pared) ........ 06 Lámparas
    «grupo» solo ordena (ya no se muestran subtítulos: la clienta pidió las fotos alineadas de 3 en 3, sin huecos).
 
+   REGLA DE LAS FOTOS (23-dic-2026, audio y video de la clienta): «que las fotos no estén escondidas dentro de una caja».
+     · Cada DISEÑO distinto va en su propia tarjeta, a la vista (aunque repita precio e información).
+     · El mismo diseño en cuadrado y en rectangular también va en tarjetas separadas.
+     · En el carrusel de una tarjeta solo van otros COLORES del mismo diseño, o la misma pieza vista de cerca o de lado.
+     Piezas sin precio en su catálogo (devueltas de su Instagram y WhatsApp): precioTexto 'Cotiza la medida que deseas'.
+
    Campos de un apartado (GENIA_CATEGORIAS): id (ancla #cat-id), nombre, intro
    Campos de un producto:
      id, nombre, categoria (id del apartado), grupo (subtítulo dentro del apartado, opcional)
@@ -66,22 +72,75 @@ window.GENIA_PRODUCTOS = [
     descripcion: 'Retícula de cuadros concéntricos tejidos a mano que se levantan del muro y juegan con la luz y la sombra. Una pieza escultórica que da textura y profundidad a salas, recámaras y recibidores.',
     opciones: [{ etiqueta: '100 × 100 cm · Con marco', precio: 8700 }, { etiqueta: '100 × 100 cm · Sin marco', precio: 6400 }],
     ficha: [['Material', 'Algodón o poliéster'], ['Color', 'El que elijas']],
-    fotos: ['cuadro-3d-1.jpg', 'cuadro-3d-2.jpg', 'cuadro-3d-3.jpg', 'cuadro-3d-4.jpg'], foco: ['100% 50%', '', '', '58% 50%'],
+    fotos: ['cuadro-3d-1.jpg', 'cuadro-3d-2.jpg', 'cuadro-3d-3.jpg', 'cuadro-3d-5.jpg'], foco: ['100% 50%'],   // 23-dic: la foto en crudo con plantas (-4) pasó a la tarjeta verde, a pedido de la clienta; -5: el mismo diseño en crudo, de cerca (foto que mandó por WhatsApp el 14-dic)
     alt: 'Cuadro de arte textil 3D en verde grisáceo con retícula de cuadros en relieve y marco de madera clara, sobre un sofá en una sala luminosa' },
+  /* 23-dic, capturas de su Instagram: «1. 3D» = el cuadro verde (no estaba en ninguna categoría) y «Este de abajo que te marqué
+     doble puede ser que lo pongas en uno que está en verde porque son del mismo estilo pero diferente color, en la misma caja»
+     → el de crudo con plantas va en ESTA tarjeta. Mismo diseño que «Cuadro con arte textil 3D»: mismas medidas y precios. */
+  { id: 'cuadro-3d-verde', categoria: 'arte-3d', nombre: 'Cuadro con arte textil 3D · Verde olivo',
+    resumen: '100 × 100 cm · Con o sin marco',
+    descripcion: 'Una franja de cuadros concéntricos en relieve corona líneas verticales tejidas a mano que caen hasta la base. En verde olivo sobre la cabecera, o en crudo para un muro sereno: el mismo diseño en el color que elijas.',
+    opciones: [{ etiqueta: '100 × 100 cm · Con marco', precio: 8700 }, { etiqueta: '100 × 100 cm · Sin marco', precio: 6400 }],
+    ficha: [['Material', 'Algodón o poliéster'], ['Color', 'Verde olivo, crudo o el que elijas']],
+    fotos: ['cuadro-3d-verde-1.jpg', 'cuadro-3d-verde-2.jpg', 'cuadro-3d-4.jpg'], foco: ['', '', '58% 50%'],
+    alt: 'Cuadro de arte textil 3D verde olivo con cuadros concéntricos en relieve arriba y líneas verticales abajo, enmarcado en madera sobre la cabecera de una cama' },
+  /* 23-dic, video y audio de la clienta: «había una gris… que te había dicho la vez pasada que esa la cambiaras, pero no era quitarla»
+     y luego por WhatsApp (10:52 a. m.): «Este es un diseño diferente este 3D». Es la pieza que estaba en su Instagram (franjas en
+     gris, arena y crudo con retícula al centro) y se había quitado al pasar al catálogo con precios. Sin precio: se cotiza. */
+  { id: 'cuadro-3d-franjas-reticula', categoria: 'arte-3d', nombre: 'Cuadro con arte textil 3D · Franjas y retícula',
+    resumen: 'Con o sin marco · a la medida',
+    descripcion: 'Franjas verticales de hilo en café, arena, gris y crudo que se cruzan al centro en una retícula de cuadros tejidos en relieve. Un diseño distinto, de líneas largas y sombras suaves, que cambia con la luz del día.',
+    precioTexto: 'Cotiza la medida que deseas',
+    ficha: [['Medida', 'La que desees'], ['Material', 'Algodón o poliéster'], ['Color', 'Los de la foto o los que elijas']],
+    fotos: ['cuadro-3d-relieve-1.jpg', 'cuadro-3d-relieve-2.jpg'],
+    alt: 'Detalle de un cuadro de arte textil 3D con franjas de hilo café, arena, gris y crudo que forman una retícula de cuadros en relieve al centro' },
   { id: 'cuadro-3d-tejido-completo', categoria: 'arte-3d', nombre: 'Cuadro con arte textil 3D · Tejido completo',
     resumen: '100 × 100 cm · Con o sin marco',
     descripcion: 'La retícula de cuadros concéntricos cubre toda la superficie, de orilla a orilla, para un efecto escultórico total. Luminosa en crudo, intensa en color.',
     opciones: [{ etiqueta: '100 × 100 cm · Con marco', precio: 11400 }, { etiqueta: '100 × 100 cm · Sin marco', precio: 9900 }],
     ficha: [['Material', 'Algodón o poliéster'], ['Color', 'El que elijas']],
-    fotos: ['cuadro-3d-tejido-completo-1.jpg'],
+    fotos: ['cuadro-3d-tejido-completo-1.jpg', 'cuadro-3d-tejido-completo-2.jpg'],   // -2: la retícula completa en crudo vista de lado (de su Instagram)
     alt: 'Cuadro de arte textil 3D en crudo con cuadros concéntricos en relieve en toda la superficie, con marco de madera' },
+  /* 23-dic: «Agregar más piezas al apartado de arte textil 3D» («LANDING GENIA.pdf») y en el audio «te mandé otras para que tengan
+     más opciones». Piezas 3D que la clienta mandó por WhatsApp (14-dic) o tiene en su Instagram y no estaban en la página. Cada
+     diseño en su propia tarjeta. Sin precio en el catálogo: se cotizan. */
+  { id: 'cuadro-3d-azul-marino', categoria: 'arte-3d', nombre: 'Cuadros con arte textil 3D en azul marino · Set de 4',
+    resumen: 'Set de 4 cuadros · a la medida',
+    descripcion: 'Cuatro cuadros enmarcados que se leen como una sola pieza: retículas en relieve en azul marino con líneas en crudo y arena. Ideal para recepciones, salas amplias y muros de gran formato.',
+    precioTexto: 'Cotiza la medida que deseas',
+    ficha: [['Medida', 'La que desees'], ['Material', 'Algodón o poliéster'], ['Color', 'Azul marino y crudo, o los que elijas']],
+    fotos: ['cuadro-3d-azul-marino-1.jpg', 'cuadro-3d-azul-marino-2.jpg'],
+    alt: 'Set de cuatro cuadros de arte textil 3D en azul marino y crudo con marco de madera, entre dos sillones negros' },
+  { id: 'cuadro-3d-rombos', categoria: 'arte-3d', nombre: 'Cuadro con arte textil 3D · Rombos negro y crudo',
+    resumen: 'Pieza vertical · a la medida',
+    descripcion: 'Arriba, hilos en crudo con un remate de triángulos en relieve; abajo, rombos negros escalonados que dan contraste y profundidad. Una pieza gráfica para salas y recibidores.',
+    precioTexto: 'Cotiza la medida que deseas',
+    ficha: [['Medida', 'La que desees'], ['Material', 'Algodón o poliéster'], ['Color', 'Negro y crudo, o los que elijas']],
+    fotos: ['cuadro-3d-rombos-1.jpg', 'cuadro-3d-rombos-2.jpg'],
+    alt: 'Cuadro de arte textil 3D con la mitad superior en crudo y la inferior con rombos negros escalonados, sobre un sofá blanco' },
+  /* Sogas y cuerdas: el catálogo traía dos diseños distintos en una sola tarjeta (100 × 100 en crudo y 100 × 70 con ondas de color).
+     23-dic, audio de la clienta: diseños distintos, o el mismo en cuadrado y en rectangular, van SEPARADOS → una tarjeta por medida. */
   { id: 'cuadro-sogas-cuerdas', categoria: 'arte-3d', nombre: 'Cuadro arte textil, sogas y cuerdas',
-    resumen: '100 × 100 y 100 × 70 cm',
+    resumen: '100 × 100 cm · Sin marco',
     descripcion: 'Sogas y cuerdas en relieve que dibujan ondas y espirales sobre la base tejida. Textura escultórica en crudo con detalles de color, para muros que piden carácter.',
-    opciones: [{ etiqueta: '100 × 100 cm · Sin marco', precio: 7900 }, { etiqueta: '100 × 70 cm · Con marco', precio: 9100 }],
-    ficha: [['Material', 'Algodón o poliéster'], ['Color', '100 × 100: base en crudo con detalles en otro color · 100 × 70: los que elijas']],
-    fotos: ['cuadro-sogas-cuerdas-1.jpg', 'cuadro-sogas-cuerdas-2.jpg'], foco: ['36% 50%'],
+    opciones: [{ etiqueta: '100 × 100 cm · Sin marco', precio: 7900 }],
+    ficha: [['Material', 'Algodón o poliéster'], ['Color', 'Base en crudo con detalles en otro color']],
+    fotos: ['cuadro-sogas-cuerdas-1.jpg'], foco: ['36% 50%'],
     alt: 'Cuadro de arte textil en crudo con sogas y cuerdas en relieve formando ondas y espirales, sobre un muro de ladrillo blanco' },
+  { id: 'cuadro-sogas-cuerdas-ondas', categoria: 'arte-3d', nombre: 'Cuadro arte textil, sogas y cuerdas · Ondas de color',
+    resumen: '100 × 70 cm · Con marco',
+    descripcion: 'Cuerdas en relieve que corren de lado a lado en ondas de arena, gris, café y terracota sobre fondo crudo. Movimiento suave y mucha textura, enmarcado en madera.',
+    opciones: [{ etiqueta: '100 × 70 cm · Con marco', precio: 9100 }],
+    ficha: [['Material', 'Algodón o poliéster'], ['Color', 'Los que elijas']],
+    fotos: ['cuadro-sogas-cuerdas-2.jpg'],
+    alt: 'Cuadro de arte textil con cuerdas en relieve que forman ondas en arena, gris, café y terracota, enmarcado en madera junto a un sillón' },
+  { id: 'cuadro-sogas-cuerdas-vertical', categoria: 'arte-3d', nombre: 'Panel vertical de sogas y cuerdas',
+    resumen: 'Pieza vertical · a la medida',
+    descripcion: 'Sogas torcidas, cuerdas y espirales en crudo que bajan en ondas por un panel alto. Una pieza escultórica para nichos, pasillos y muros angostos.',
+    precioTexto: 'Cotiza la medida que deseas',
+    ficha: [['Medida', 'La que desees'], ['Material', 'Algodón o poliéster'], ['Color', 'Crudo o el que elijas']],
+    fotos: ['cuadro-sogas-cuerdas-vertical-1.jpg'],
+    alt: 'Panel vertical de arte textil 3D en cuerda color crudo con ondas, sogas torcidas y espirales, dentro de un nicho blanco' },
 
   /* ── 02 · CUADROS TEJIDO INTUITIVO ───────────────────────── PDF pp. 3, 4, 5 y 12 */
   { id: 'cuadro-tafetan', categoria: 'tejido-intuitivo', nombre: 'Cuadro con arte textil tafetán',
@@ -89,23 +148,45 @@ window.GENIA_PRODUCTOS = [
     descripcion: 'Tejido tafetán hecho a mano: hilos tensos en crudo atravesados por franjas de color que parecen pinceladas. Ligero, luminoso y lleno de ritmo.',
     opciones: [{ etiqueta: '100 × 130 cm · Con marco', precio: 9900 }],   // la clienta pidió mostrar $8,500 (con marco, sin IVA) → +IVA $9,860 → $9,900
     ficha: [['Material', 'Algodón o poliéster'], ['Color', 'El que elijas']],
-    fotos: ['cuadro-tafetan-1.jpg', 'cuadro-tafetan-4.jpg', 'cuadro-tafetan-2.jpg', 'cuadro-tafetan-3.jpg'],   // -4: foto enviada por WhatsApp el 21-dic
+    // 23-dic, video de la clienta: la foto crema con franja azul (-4) es otro modelo y ya está en «Cuadro lineal con franja azul»
+    // → «hay que quitarla de la otra parte». Las ondas azules (-2) «se pueden quedar ahí» (palabras de la clienta).
+    fotos: ['cuadro-tafetan-1.jpg', 'cuadro-tafetan-3.jpg', 'cuadro-tafetan-2.jpg'],
     alt: 'Cuadro de tejido tafetán en crudo con franjas azul marino, enmarcado en madera clara sobre un muro' },
   { id: 'cuadro-tejido-tafetan', categoria: 'tejido-intuitivo', nombre: 'Cuadro con tejido tafetán',
     resumen: '80 × 100 cm · Con marco',
     descripcion: 'Cuadro vertical tejido en tafetán, con ondas de color que cruzan el tejido de lado a lado. Una pieza serena para pasillos, recámaras y muros angostos.',
     opciones: [{ etiqueta: '80 × 100 cm · Con marco', precio: 8700 }],
     ficha: [['Material', 'Algodón y poliéster'], ['Color', 'El que elijas']],
-    fotos: ['cuadro-tejido-tafetan-1.jpg'],
+    fotos: ['cuadro-tejido-tafetan-1.jpg'],   // 23-dic: misma foto, ahora la de su Instagram (1100 px; la del PDF era de ~840 px)
     alt: 'Cuadro vertical de tejido tafetán en crudo con dos ondas terracota, enmarcado en madera' },
+  /* 23-dic, video: «nada más tiene una y te pasé varias otras de tejido intuitivo y no las veo». Esta es la versión cuadrada
+     de su Instagram; por el audio («un mismo diseño que en una foto aparezca cuadrado y en otro rectangular… separadas») va
+     en su propia tarjeta. El catálogo solo da precio a la de 80 × 100: esta se cotiza. */
+  { id: 'cuadro-tafetan-ondas-cuadrado', categoria: 'tejido-intuitivo', nombre: 'Cuadro con tejido tafetán · Formato cuadrado',
+    resumen: 'Con marco · a la medida',
+    descripcion: 'Dos ondas terracota cruzan un tejido tafetán en crudo, en formato cuadrado. Cálido y sereno, se luce sobre una consola, un aparador o la cabecera.',
+    precioTexto: 'Cotiza la medida que deseas',
+    ficha: [['Medida', 'La que desees'], ['Material', 'Algodón y poliéster'], ['Color', 'El que elijas']],
+    fotos: ['cuadro-tafetan-ondas-cuadrado-1.jpg'],
+    alt: 'Cuadro cuadrado de tejido tafetán en crudo con dos ondas terracota, enmarcado en madera oscura sobre un aparador' },
   { id: 'cuadro-entretejido-grande', categoria: 'tejido-intuitivo', nombre: 'Cuadro con arte textil entretejido · Formato grande',
     resumen: '80 × 120 y 100 × 100 cm',
     descripcion: 'Franjas de cuerda entrelazadas en distintos tonos y grosores, como un tejido de gran escala visto de cerca. Una pieza protagonista, con mucho movimiento y textura.',
     opciones: [{ etiqueta: '80 × 120 cm · Sin marco', precio: 7000 }, { etiqueta: '80 × 120 cm · Con marco', precio: 9100 },
                { etiqueta: '100 × 100 cm · Sin marco', precio: 7000 }, { etiqueta: '100 × 100 cm · Con marco', precio: 9100 }],
     ficha: [['Material', 'Algodón o poliéster'], ['Color', 'El que elijas']],
-    fotos: ['cuadro-entretejido-grande-1.jpg', 'cuadro-entretejido-grande-2.jpg', 'cuadro-entretejido-grande-3.jpg'],
+    fotos: ['cuadro-entretejido-grande-1.jpg', 'cuadro-entretejido-grande-3.jpg'],   // -3 es la misma pieza de cerca («esta es la misma, entonces está bien»)
     alt: 'Cuadro entretejido con franjas de cuerda en azul marino, mostaza, arena, gris y blanco, enmarcado en madera sobre un sofá blanco' },
+  /* 23-dic, video: «este es diferente el tejido que este… esta sí podría ser afuera. Aunque le pongas el mismo precio, la misma
+     información». Antes era la 2.ª foto de la tarjeta anterior; ahora va aparte con las mismas medidas y precios. */
+  { id: 'cuadro-entretejido-grande-crudo', categoria: 'tejido-intuitivo', nombre: 'Cuadro con arte textil entretejido en crudo · Formato grande',
+    resumen: '80 × 120 y 100 × 100 cm',
+    descripcion: 'Cuerdas en crudo entretejidas en bloques de distintas texturas, con una franja vertical de color al centro. Luminoso, elegante y con mucho relieve al tacto.',
+    opciones: [{ etiqueta: '80 × 120 cm · Sin marco', precio: 7000 }, { etiqueta: '80 × 120 cm · Con marco', precio: 9100 },
+               { etiqueta: '100 × 100 cm · Sin marco', precio: 7000 }, { etiqueta: '100 × 100 cm · Con marco', precio: 9100 }],
+    ficha: [['Material', 'Algodón o poliéster'], ['Color', 'El que elijas']],
+    fotos: ['cuadro-entretejido-grande-2.jpg'],
+    alt: 'Cuadro entretejido en crudo con bloques de textura y una franja vertical al centro, enmarcado en madera junto a una lámpara' },
 
   /* ── 03 · ARTE TEXTIL LINEAL ─────────────────────────────── PDF pp. 3 y 5 */
   /* 23-dic, WhatsApp de la clienta (fotos del 22-dic): «me interesa que estas no estén escondidas, sino que estén a la vista
@@ -126,8 +207,19 @@ window.GENIA_PRODUCTOS = [
     opciones: [{ etiqueta: '80 × 120 cm · Sin marco', precio: 7600 }, { etiqueta: '80 × 120 cm · Con marco', precio: 9900 },
                { etiqueta: '100 × 100 cm · Sin marco', precio: 7600 }, { etiqueta: '100 × 100 cm · Con marco', precio: 9900 }],
     ficha: [['Material', 'Algodón o poliéster'], ['Color', 'El que elijas']],
-    fotos: ['cuadro-lineal-5.jpg', 'cuadro-lineal-1.jpg', 'cuadro-lineal-2.jpg'], foco: ['', '39% 50%'],   // 23-dic: portada nueva (mostaza sobre la sala); la multicolor (-4) pasó a su propia tarjeta
+    // 23-dic: portada nueva (mostaza sobre la sala); la multicolor (-4) pasó a su propia tarjeta. Tarde del 23-dic, audio:
+    // «un mismo diseño que en una foto aparezca cuadrado y en otro rectangular… separadas» → la mostaza horizontal (-1) va
+    // en la tarjeta siguiente; aquí queda la cuadrada y el mismo diseño en café (otro color).
+    fotos: ['cuadro-lineal-5.jpg', 'cuadro-lineal-2.jpg'],
     alt: 'Cuadro de arte textil lineal en mostaza con hilos paralelos que forman rectángulos escalonados, sobre un sofá gris claro' },
+  { id: 'cuadro-lineal-horizontal-mostaza', categoria: 'lineal', nombre: 'Cuadro con arte textil lineal · Formato horizontal',
+    resumen: '80 × 120 y 100 × 100 cm',
+    descripcion: 'El mismo tejido de hilos paralelos en rectángulos escalonados, en formato horizontal: ideal sobre el sofá, la cabecera o un mueble largo. En mostaza o en el color que elijas.',
+    opciones: [{ etiqueta: '80 × 120 cm · Sin marco', precio: 7600 }, { etiqueta: '80 × 120 cm · Con marco', precio: 9900 },
+               { etiqueta: '100 × 100 cm · Sin marco', precio: 7600 }, { etiqueta: '100 × 100 cm · Con marco', precio: 9900 }],
+    ficha: [['Material', 'Algodón o poliéster'], ['Color', 'El que elijas']],
+    fotos: ['cuadro-lineal-1.jpg'], foco: ['39% 50%'],
+    alt: 'Cuadro horizontal de arte textil lineal en mostaza con hilos paralelos en rectángulos escalonados, visto de lado sobre un muro claro' },
   { id: 'cuadro-lineal-multicolor', categoria: 'lineal', nombre: 'Cuadro lineal multicolor',
     resumen: '80 × 120 y 100 × 100 cm',
     descripcion: 'Bloques de hilos en café, negro, mostaza, gris, rosa palo y crudo que se cruzan en horizontal y en vertical. Una composición con mucho movimiento para ser la pieza protagonista del muro.',
@@ -144,6 +236,24 @@ window.GENIA_PRODUCTOS = [
     ficha: [['Material', 'Algodón o poliéster'], ['Colores', 'Los de la foto o los que elijas']],
     fotos: ['cuadro-lineal-horizontal-1.jpg'],
     alt: 'Cuadro horizontal de arte textil lineal con franjas azul marino, celeste, ocre y crudo, enmarcado en madera sobre un sofá beige' },
+  /* 23-dic, capturas de su Instagram: «3. lineal» (no estaba en ninguna categoría). Y el panel ocre, foto que mandó por WhatsApp
+     el 14-dic y no estaba a la vista. Mismas medidas y precios que los demás cuadros lineales. */
+  { id: 'cuadro-lineal-rojo', categoria: 'lineal', nombre: 'Cuadro lineal rojo geométrico',
+    resumen: '80 × 120 y 100 × 100 cm',
+    descripcion: 'Hilos rojo carmín tendidos en líneas paralelas que cambian de dirección y dibujan triángulos al centro. Un acento intenso y elegante sobre muros claros.',
+    opciones: [{ etiqueta: '80 × 120 cm · Sin marco', precio: 7600 }, { etiqueta: '80 × 120 cm · Con marco', precio: 9900 },
+               { etiqueta: '100 × 100 cm · Sin marco', precio: 7600 }, { etiqueta: '100 × 100 cm · Con marco', precio: 9900 }],
+    ficha: [['Material', 'Algodón o poliéster'], ['Color', 'Rojo o el que elijas']],
+    fotos: ['cuadro-lineal-rojo-1.jpg'],
+    alt: 'Cuadro de arte textil lineal rojo con hilos paralelos que forman triángulos, sobre un sofá blanco' },
+  { id: 'cuadro-lineal-ocre', categoria: 'lineal', nombre: 'Panel lineal ocre',
+    resumen: '80 × 120 y 100 × 100 cm',
+    descripcion: 'Líneas de cuerda en ocre escalonadas en relieve, como un ritmo que se repite de lado a lado. Formato apaisado que da calidez a muros grises o neutros.',
+    opciones: [{ etiqueta: '80 × 120 cm · Sin marco', precio: 7600 }, { etiqueta: '80 × 120 cm · Con marco', precio: 9900 },
+               { etiqueta: '100 × 100 cm · Sin marco', precio: 7600 }, { etiqueta: '100 × 100 cm · Con marco', precio: 9900 }],
+    ficha: [['Material', 'Algodón o poliéster'], ['Color', 'Ocre o el que elijas']],
+    fotos: ['cuadro-lineal-ocre-1.jpg'],
+    alt: 'Panel horizontal de arte textil lineal en cuerda color ocre con líneas escalonadas, sobre un muro gris' },
   { id: 'cuadro-lineal-reticula-yute', categoria: 'lineal', nombre: 'Cuadro lineal en retícula de yute',
     resumen: '80 × 120 y 100 × 100 cm',
     descripcion: 'Líneas de fibra natural entrecruzadas en una retícula fina, enmarcadas en madera oscura. Textura cálida y rústica que acompaña muros de piedra, ladrillo o estuco.',
@@ -176,6 +286,22 @@ window.GENIA_PRODUCTOS = [
     ficha: [['Material', 'Algodón o poliéster'], ['Color', 'El que elijas']],
     fotos: ['cuadro-entretejido-chico-1.jpg'], foco: ['53% 50%'],
     alt: 'Par de cuadros entretejidos con bloques geométricos en negro, crudo y arena sobre un muro claro, con dos sillones color cobre' },
+  /* 23-dic, capturas de su Instagram: «2. decoración de pared» y «4. decoración de pared» (no estaban en ninguna categoría).
+     Van al inicio del apartado para que se vean. Sin precio en el catálogo: se cotizan. */
+  { id: 'par-cuadros-nudo', categoria: 'decoracion-pared', grupo: 'Acentos decorativos', nombre: 'Par de cuadros con nudo decorativo',
+    resumen: 'Set de 2 cuadros · a la medida',
+    descripcion: 'Dos nudos de cuerda en crudo, uno trenzado y otro de lazo, con amarres en azul y borla, enmarcados en madera. Una pareja elegante sobre el sofá, la cabecera o el comedor.',
+    precioTexto: 'Cotiza la medida que deseas',
+    ficha: [['Medida', 'La que desees'], ['Material', 'Algodón'], ['Color', 'Crudo con amarres de color, o los que elijas']],
+    fotos: ['par-cuadros-nudo-1.jpg'],
+    alt: 'Par de cuadros con nudos decorativos de cuerda en crudo y borlas, enmarcados en madera sobre un sofá' },
+  { id: 'tapiz-ondas-4-capas', categoria: 'decoracion-pared', grupo: 'Tapices de pared', nombre: 'Tapiz de flecos en 4 capas de color',
+    resumen: 'Pieza horizontal · a la medida',
+    descripcion: 'Cuatro capas de flecos en terracota, mostaza, arena y verde que caen en ondas una sobre otra. Color y movimiento para el muro de la sala, el recibidor o sobre un mueble largo.',
+    precioTexto: 'Cotiza la medida que deseas',
+    ficha: [['Medida', 'La que desees'], ['Material', 'Algodón'], ['Color', 'Los de la foto o los que elijas']],
+    fotos: ['tapiz-ondas-4-capas-1.jpg', 'tapiz-ondas-4-capas-2.jpg'],
+    alt: 'Tapiz de flecos en cuatro capas onduladas de color terracota, mostaza, arena y verde sobre un mueble de madera' },
   { id: 'tapices-macrame', categoria: 'decoracion-pared', grupo: 'Tapices de pared', nombre: 'Tapiz en macramé',
     resumen: '100 × 80 cm',
     descripcion: 'Macramé anudado a mano con patrones de rombos y flecos largos, colgado de una vara de madera. Un clásico que suaviza cualquier cabecera.',
@@ -299,7 +425,10 @@ window.GENIA_PRODUCTOS = [
     descripcion: 'Espirales de cuerda en franjas de color con flecos que caen al centro. Gráficas y dinámicas, lucen solas o en pareja.',
     // 22-dic, WhatsApp (sobre la tarjeta de 40 cm): «Cambiamos el precio a $1500» → $1,500 TAL CUAL (decisión del usuario)
     opciones: [{ etiqueta: '40 cm', precio: 1500 }, { etiqueta: '50 cm', precio: 1800 }, { etiqueta: '80 cm', precio: 2500 }],
-    fotos: ['espirales-color-1.jpg'],
+    ficha: [['Color', 'Los de la foto o los que elijas']],
+    // -2: la misma espiral en azul y crudo (foto que mandó por WhatsApp el 14-dic y no estaba en la página). Mismo diseño,
+    // otro color → va en el carrusel de esta tarjeta (regla de la clienta, 23-dic).
+    fotos: ['espirales-color-1.jpg', 'espirales-color-2.jpg'],
     alt: 'Dos espirales de cuerda en gris oscuro y mostaza con flecos crudos sobre un muro de ladrillo blanco' },
   { id: 'herradura', categoria: 'decoracion-pared', grupo: 'Acentos decorativos', nombre: 'Herradura',
     resumen: '35 × 80 cm',
